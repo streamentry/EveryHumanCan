@@ -1,0 +1,42 @@
+name: Educator Review / Đánh giá của giáo viên
+description: Structured adult review of the offline numeracy pack (NO child personal data)
+labels: ["educator-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **SAFEGUARDING RULE / QUY TẮC BẢO VỆ TRẺ EM:** Never include child names, ages, school names, photos, recordings, or learner-level results. Adult review only.
+  - type: dropdown
+    id: language_reviewed
+    attributes:
+      label: Language reviewed / Ngôn ngữ đã xem
+      options:
+        - English
+        - Tiếng Việt (Vietnamese)
+        - Both EN & VI
+    validations:
+      required: true
+  - type: dropdown
+    id: comparison
+    attributes:
+      label: Compared with existing free tools (e.g., Khan Academy Vietnam, printable worksheets, TaRL)
+      options:
+        - Clear practical advantage (specify why below)
+        - Roughly equivalent — useful only in specific offline settings
+        - No advantage over existing free tools (recommend stopping or contributing upstream)
+    validations:
+      required: true
+  - type: textarea
+    id: pedagogy_and_translation
+    attributes:
+      label: Pedagogy, wording, and print/device feedback / Góp ý sư phạm, ngôn ngữ và bản in
+      description: Note any unclear instructions, awkward Vietnamese/English phrasing, regrouping errors, or print/mobile usability issues.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safeguarding
+    attributes:
+      label: Privacy & safeguarding check
+      options:
+        - label: This review contains zero child personal data, school identifiers, or learner-level scores.
+          required: true
