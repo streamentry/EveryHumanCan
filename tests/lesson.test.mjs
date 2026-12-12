@@ -83,3 +83,11 @@ test('printable assessment matches facilitator master',()=>{
 test('network-blocking content security policy present',()=>{
  assert.match(html,/connect-src 'none'/);assert.match(html,/form-action 'none'/);
 });
+
+// Accessible context must update via the existing progress and problem elements.
+test('answer input references current problem and progress',()=>{
+ assert.match(html,/<input\b[^>]*\bid="answer"[^>]*\baria-describedby="progress problem"/);
+ assert.match(html,/<h2\b[^>]*\bid="progress"/);
+ assert.match(html,/<p\b[^>]*\bid="problem"/);
+ assert.match(html,/<label\b[^>]*\bfor="answer"/);
+});
