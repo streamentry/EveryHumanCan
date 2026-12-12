@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Script } from 'node:vm';
+import { Script, runInNewContext } from 'node:vm';
 const html=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
 const data=JSON.parse(html.match(/<script id="lesson-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const script=html.match(/<script id="lesson-script">([\s\S]*?)<\/script>/)[1];
@@ -29,11 +29,35 @@ test('assessment keys and distinct practice items',()=>{
  const forms=readFileSync(new URL('../pilots/numeracy/ASSESSMENTS.md',import.meta.url),'utf8');
  const rows=[...forms.matchAll(/^\| (\d+) \| (\d+) \+ (\d+) \| (\d+) \+ (\d+) \| (\d+) \+ (\d+) \|$/gm)];
  assert.equal(rows.length,8);
- const practice=new Set(data.exercises.map(({a,b})=>[a,b].sort((x,y)=>x-y).join('+')));
+ const used=new Set(data.exercises.map(({a,b})=>[a,b].sort((x,y)=>x-y).join('+')));
  for(let col=0;col<3;col++){
-  const sums=rows.map(row=>{const a=Number(row[2+2*col]),b=Number(row[3+2*col]);assert.ok(a%10+b%10>=10);assert.ok(!practice.has([a,b].sort((x,y)=>x-y).join('+')));return a+b;});
+  const sums=rows.map(row=>{const a=Number(row[2+2*col]),b=Number(row[3+2*col]);assert.ok(a%10+b%10>=10);const key=[a,b].sort((x,y)=>x-y).join('+');assert.ok(!used.has(key));used.add(key);return a+b;});
   const label=['A','B','C'][col];
   const match=forms.match(new RegExp('^- '+label+': ([0-9, ]+)$','m'));
   assert.deepEqual(match[1].split(',').map(x=>Number(x.trim())),sums);
  }
+});
+
+test('practice interaction flow with minimal DOM stub',()=>{
+ const nodes=new Map();
+ const make=()=>({textContent:'',value:'',hidden:false,disabled:false,readOnly:false,children:[],events:{},focus(){},replaceChildren(){this.children=[];},append(x){this.children.push(x);},addEventListener(name,fn){this.events[name]=fn;}});
+ const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);};
+ get('lesson-data').textContent=JSON.stringify(data);
+ const document={getElementById:get,createElement:make,documentElement:{lang:'en'},title:''};
+ runInNewContext(script,{document});
+ assert.equal(get('problem').textContent,'27 + 15 = ?');
+ get('answer').value='';get('form').events.submit({preventDefault(){}});
+ assert.equal(get('feedback').textContent,data.strings.en.invalid);
+ get('answer').value='41';get('form').events.submit({preventDefault(){}});
+ assert.equal(get('feedback').textContent,data.strings.en.retry);
+ get('hint').events.click();assert.equal(get('hints').children.length,1);
+ get('language').events.change({target:{value:'vi'}});assert.equal(document.documentElement.lang,'vi');
+ assert.equal(get('hints').children.length,1);
+ get('answer').value='42';get('form').events.submit({preventDefault(){}});
+ assert.equal(get('feedback').textContent,data.strings.vi.correct);assert.equal(get('next').hidden,false);
+ get('next').events.click();assert.equal(get('problem').textContent,'38 + 24 = ?');
+ for(let i=1;i<8;i++)get('skip').events.click();
+ assert.equal(get('complete').hidden,false);
+ get('restart').events.click();assert.equal(get('problem').textContent,'27 + 15 = ?');
+ assert.equal(get('practice').hidden,false);assert.equal(get('complete').hidden,true);
 });
