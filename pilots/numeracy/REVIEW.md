@@ -17,3 +17,5 @@
 Record only non-identifying aggregate review status, version and limitations in PROGRESS.md. Stop before recruitment if material issues remain.
 
 - [ ] Visual-first walkthrough: adult reviewer can identify session, question, answer, hint, skip, next, worked example and privacy information without a tour; confirm icons are understandable with labels, shorter translations preserve meaning, and progress is not interpreted as mastery. Verify focus and screen-reader interactions on a real device. If not, revise before learner use.
+
+- [ ] Adult reviewer can find the guide, choose different assessment forms before practice, open the activity, print the assigned worksheets, and find offline instructions without assistance. Confirm that the baseline-first sequence and adult-only material boundary are understood.
