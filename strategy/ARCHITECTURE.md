@@ -21,3 +21,6 @@ AI may assist source discovery, draft content, translation, code and tests; huma
 
 ## Security
 Static content reduces attack surface but not all risk. Avoid untrusted HTML, dependencies and remote scripts; use textContent for learner-facing dynamic text. Review any future network/storage change as a privacy and security decision.
+
+## N01 v0.2
+Three explicit sessions, 24 distinct practice items; printable sheets and separate independent assessment forms. Tests check parity. Session selection resets in-memory state. CSP restricts network connections and form actions; inline script/style remain necessary for single-file portability. No browser or accessibility validation implied.

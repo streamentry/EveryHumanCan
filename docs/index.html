@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Free bilingual offline numeracy practice from EveryHumanCan.">
 <title>EveryHumanCan — Make ten, then add</title>
@@ -13,6 +14,7 @@
 <header><strong>EveryHumanCan</strong><div><label id="language-label" for="language">Language</label> <select id="language"><option value="en">English</option><option value="vi" lang="vi">Tiếng Việt</option></select></div></header>
 <p id="status" class="tag">Practice only — early prototype</p><h1 id="title">Make ten, then add</h1><p id="subtitle">Learn to add two-digit numbers by regrouping.</p>
 <section class="card" aria-labelledby="example"><h2 id="example">Worked example</h2><p id="exampleBody">34 + 28 = (30 + 20) + (4 + 8). Trade 12 ones for 1 ten and 2 ones. So 50 + 12 = 62.</p><p id="draw">Draw tens as sticks and ones as dots, or use small objects.</p></section>
+<section id="session-panel" class="card" hidden><label id="session-label" for="session">Practice session</label> <select id="session"><option value="0">Session 1</option><option value="1">Session 2</option><option value="2">Session 3</option></select><p class="muted" id="session-note">Choose today’s session with your facilitator.</p></section>
 <section id="practice" class="card" aria-labelledby="progress" hidden><h2 id="progress"></h2><p id="problem" class="problem"></p>
 <form id="form"><label id="answer-label" for="answer"></label><input id="answer" type="text" inputmode="numeric" autocomplete="off" maxlength="3"><div class="actions"><button id="check" type="submit"></button><button id="hint" class="secondary" type="button"></button></div></form>
 <div id="hints" aria-live="polite"></div><p id="feedback" class="feedback" role="status"></p><div class="actions"><button id="next" type="button" hidden></button><button id="skip" class="secondary" type="button"></button></div></section>
@@ -20,15 +22,16 @@
 <footer class="muted"><p id="privacy"></p><p id="offline"></p><p id="adult"></p></footer>
 <noscript>JavaScript is required for interactive practice. You can still use the example with paper and pencil. / Cần JavaScript để luyện tập tương tác.</noscript>
 </main>
-<script id="lesson-data" type="application/json">{"exercises":[{"a":27,"b":15},{"a":38,"b":24},{"a":46,"b":17},{"a":19,"b":35},{"a":56,"b":28},{"a":47,"b":36},{"a":29,"b":18},{"a":65,"b":17}],"strings":{"en":{"tag":"en","title":"Make ten, then add","subtitle":"Learn to add two-digit numbers by regrouping. Think first, then ask for a hint.","example":"Worked example","exampleBody":"34 + 28 = (30 + 20) + (4 + 8). The 12 ones become 1 ten and 2 ones. So 50 + 12 = 62.","step":"Problem","of":"of","answer":"Your answer","check":"Check answer","hint":"Show a hint","next":"Next problem","correct":"Correct. Can you explain why?","retry":"Not yet. Try splitting each number into tens and ones.","hint1":"Add the tens: ","hint2":"Add the ones: ","hint3":"Trade ten ones for one ten. Add the tens and remaining ones.","invalid":"Enter a whole number from 0 to 200.","done":"Session complete. Explain one problem to a trusted adult, then try a different problem without help.","restart":"Practice again","privacy":"No account. No network calls. Your answers are not stored.","adult":"For adults: this is a practice tool, not a validated assessment. Do not help during the separate paper assessment.","lang":"Language","draw":"Draw tens as sticks and ones as dots, or use small objects.","skip":"Continue without checking","skipped":"You can return to practice this problem later.","offline":"Save this HTML file to use offline.","status":"Practice only — early prototype"},"vi":{"tag":"vi","title":"Gộp mười rồi cộng","subtitle":"Học cách cộng hai số có hai chữ số bằng cách đổi đơn vị thành chục. Hãy tự nghĩ trước khi xem gợi ý.","example":"Ví dụ mẫu","exampleBody":"34 + 28 = (30 + 20) + (4 + 8). Đổi 12 đơn vị thành 1 chục và 2 đơn vị. Vậy 50 + 12 = 62.","step":"Bài","of":"trên","answer":"Câu trả lời của em","check":"Kiểm tra","hint":"Xem gợi ý","next":"Bài tiếp theo","correct":"Đúng rồi. Em có thể giải thích vì sao không?","retry":"Chưa đúng. Hãy thử tách mỗi số thành chục và đơn vị.","hint1":"Cộng các chục: ","hint2":"Cộng các đơn vị: ","hint3":"Đổi mười đơn vị thành một chục. Cộng các chục và đơn vị còn lại.","invalid":"Nhập một số nguyên từ 0 đến 200.","done":"Kết thúc buổi luyện tập. Hãy giải thích một bài cho người lớn đáng tin cậy, sau đó tự làm một bài khác.","restart":"Luyện tập lại","privacy":"Không cần tài khoản. Không gửi dữ liệu qua mạng. Câu trả lời không được lưu.","adult":"Dành cho người lớn: đây là công cụ luyện tập, chưa phải bài đánh giá đã được kiểm chứng. Không gợi ý khi trẻ làm bài đánh giá riêng trên giấy.","lang":"Ngôn ngữ","draw":"Vẽ các chục bằng nét thẳng và các đơn vị bằng chấm, hoặc dùng đồ vật nhỏ.","skip":"Tiếp tục mà không kiểm tra","skipped":"Em có thể quay lại luyện bài này sau.","offline":"Lưu tệp HTML này để dùng khi không có mạng.","status":"Chỉ để luyện tập — bản thử nghiệm"}}}</script>
+<script id="lesson-data" type="application/json">{"exercises":[{"a":27,"b":15},{"a":38,"b":24},{"a":46,"b":17},{"a":19,"b":35},{"a":56,"b":28},{"a":47,"b":36},{"a":29,"b":18},{"a":65,"b":17},{"a":24,"b":19},{"a":35,"b":18},{"a":42,"b":29},{"a":18,"b":37},{"a":54,"b":19},{"a":48,"b":27},{"a":39,"b":26},{"a":66,"b":18},{"a":26,"b":19},{"a":36,"b":27},{"a":43,"b":18},{"a":18,"b":46},{"a":55,"b":28},{"a":49,"b":36},{"a":28,"b":37},{"a":64,"b":29}],"strings":{"en":{"tag":"en","title":"Make ten, then add","subtitle":"Learn to add two-digit numbers by regrouping. Think first, then ask for a hint.","example":"Worked example","exampleBody":"34 + 28 = (30 + 20) + (4 + 8). The 12 ones become 1 ten and 2 ones. So 50 + 12 = 62.","step":"Problem","of":"of","answer":"Your answer","check":"Check answer","hint":"Show a hint","next":"Next problem","correct":"Correct. Can you explain why?","retry":"Not yet. Try splitting each number into tens and ones.","hint1":"Add the tens: ","hint2":"Add the ones: ","hint3":"Trade ten ones for one ten. Add the tens and remaining ones.","invalid":"Enter a whole number from 0 to 200.","done":"Session complete. Explain one problem to a trusted adult, then try a different problem without help.","restart":"Practice again","privacy":"No account. No network calls. Your answers are not stored.","adult":"For adults: this is a practice tool, not a validated assessment. Do not help during the separate paper assessment.","lang":"Language","draw":"Draw tens as sticks and ones as dots, or use small objects.","skip":"Continue without checking","skipped":"You can return to practice this problem later.","offline":"Save this HTML file to use offline.","status":"Practice only — early prototype","session":"Practice session","sessionName":"Session","sessionNote":"Choose today's session with your facilitator. Changing session starts it again."},"vi":{"tag":"vi","title":"Gộp mười rồi cộng","subtitle":"Học cách cộng hai số có hai chữ số bằng cách đổi đơn vị thành chục. Hãy tự nghĩ trước khi xem gợi ý.","example":"Ví dụ mẫu","exampleBody":"34 + 28 = (30 + 20) + (4 + 8). Đổi 12 đơn vị thành 1 chục và 2 đơn vị. Vậy 50 + 12 = 62.","step":"Bài","of":"trên","answer":"Câu trả lời của em","check":"Kiểm tra","hint":"Xem gợi ý","next":"Bài tiếp theo","correct":"Đúng rồi. Em có thể giải thích vì sao không?","retry":"Chưa đúng. Hãy thử tách mỗi số thành chục và đơn vị.","hint1":"Cộng các chục: ","hint2":"Cộng các đơn vị: ","hint3":"Đổi mười đơn vị thành một chục. Cộng các chục và đơn vị còn lại.","invalid":"Nhập một số nguyên từ 0 đến 200.","done":"Kết thúc buổi luyện tập. Hãy giải thích một bài cho người lớn đáng tin cậy, sau đó tự làm một bài khác.","restart":"Luyện tập lại","privacy":"Không cần tài khoản. Không gửi dữ liệu qua mạng. Câu trả lời không được lưu.","adult":"Dành cho người lớn: đây là công cụ luyện tập, chưa phải bài đánh giá đã được kiểm chứng. Không gợi ý khi trẻ làm bài đánh giá riêng trên giấy.","lang":"Ngôn ngữ","draw":"Vẽ các chục bằng nét thẳng và các đơn vị bằng chấm, hoặc dùng đồ vật nhỏ.","skip":"Tiếp tục mà không kiểm tra","skipped":"Em có thể quay lại luyện bài này sau.","offline":"Lưu tệp HTML này để dùng khi không có mạng.","status":"Chỉ để luyện tập — bản thử nghiệm","session":"Buổi luyện tập","sessionName":"Buổi","sessionNote":"Chọn buổi luyện tập hôm nay cùng người hướng dẫn. Đổi buổi sẽ bắt đầu lại buổi đó."}},"sessionSize":8}</script>
 <script id="lesson-script">
 "use strict";
 const data=JSON.parse(document.getElementById("lesson-data").textContent);
 const $=id=>document.getElementById(id);
-let lang="en", index=0, hints=0, solved=false, finished=false;
+let lang="en", session=0, index=0, hints=0, solved=false, finished=false, feedbackKey="";
+const problemAt=()=>data.exercises[session*data.sessionSize+index];
 const t=()=>data.strings[lang];
 function renderHints(){
- const p=data.exercises[index]; const l=t();
+ const p=problemAt(); const l=t();
  $("hints").replaceChildren();
  const lines=[l.hint1+(Math.floor(p.a/10)*10)+" + "+(Math.floor(p.b/10)*10),l.hint2+(p.a%10)+" + "+(p.b%10),l.hint3];
  for(let i=0;i<hints;i++){const el=document.createElement("p");el.textContent=lines[i];$("hints").append(el);}
@@ -38,30 +41,34 @@ function renderLanguage(){
  const l=t(); document.documentElement.lang=l.tag; document.title="EveryHumanCan — "+l.title;
  for(const id of ["title","subtitle","example","exampleBody","draw","check","hint","next","done","restart","privacy","offline","adult","skip","status"]) $(id).textContent=l[id];
  $("language-label").textContent=l.lang;$("answer-label").textContent=l.answer;
- if(!finished){$("progress").textContent=l.step+" "+(index+1)+" "+l.of+" "+data.exercises.length;$("feedback").textContent=solved?l.correct:"";renderHints();}
+ $("session-label").textContent=l.session;$("session-note").textContent=l.sessionNote;
+ for(let i=0;i<3;i++)$("session").options[i].textContent=l.sessionName+" "+(i+1);
+ if(!finished){$("progress").textContent=l.step+" "+(index+1)+" "+l.of+" "+data.sessionSize;$("feedback").textContent=feedbackKey?l[feedbackKey]:"";renderHints();}
 }
 function renderProblem(){
- const p=data.exercises[index]; hints=0;solved=false;
+ const p=problemAt(); hints=0;solved=false;feedbackKey="";
  $("answer").value="";$("answer").readOnly=false;$("check").disabled=false;
  $("next").hidden=true;$("skip").hidden=false;
  $("problem").textContent=p.a+" + "+p.b+" = ?";
  renderLanguage();
 }
 function advance(){
- if(index+1===data.exercises.length){finished=true;$("practice").hidden=true;$("complete").hidden=false;$("done").focus();return;}
+ if(index+1===data.sessionSize){finished=true;$("practice").hidden=true;$("complete").hidden=false;$("done").focus();return;}
  index++;renderProblem();$("answer").focus();
 }
 $("language").addEventListener("change",e=>{lang=e.target.value;renderLanguage();});
 $("form").addEventListener("submit",e=>{
  e.preventDefault();if(solved)return;
- const raw=$("answer").value.trim(),value=Number(raw),p=data.exercises[index];
- if(!/^\d{1,3}$/.test(raw)||value>200){$("feedback").textContent=t().invalid;return;}
- if(value!==p.a+p.b){$("feedback").textContent=t().retry;return;}
- solved=true;$("feedback").textContent=t().correct;$("answer").readOnly=true;$("check").disabled=true;$("hint").disabled=true;$("skip").hidden=true;$("next").hidden=false;$("next").focus();
+ const raw=$("answer").value.trim(),value=Number(raw),p=problemAt();
+ if(!/^\d{1,3}$/.test(raw)||value>200){feedbackKey="invalid";$("feedback").textContent=t().invalid;return;}
+ if(value!==p.a+p.b){feedbackKey="retry";$("feedback").textContent=t().retry;return;}
+ solved=true;feedbackKey="correct";$("feedback").textContent=t().correct;$("answer").readOnly=true;$("check").disabled=true;$("hint").disabled=true;$("skip").hidden=true;$("next").hidden=false;$("next").focus();
 });
 $("hint").addEventListener("click",()=>{hints=Math.min(3,hints+1);renderHints();});
 $("next").addEventListener("click",advance);
 $("skip").addEventListener("click",advance);
-$("restart").addEventListener("click",()=>{index=0;finished=false;$("complete").hidden=true;$("practice").hidden=false;renderProblem();$("answer").focus();});
-$("practice").hidden=false;renderProblem();
+function restart(){index=0;finished=false;$("complete").hidden=true;$("practice").hidden=false;renderProblem();$("answer").focus();}
+$("restart").addEventListener("click",restart);
+$("session").addEventListener("change",e=>{const chosen=Number(e.target.value);if(Number.isInteger(chosen)&&chosen>=0&&chosen<3){session=chosen;restart();}});
+$("session-panel").hidden=false;$("practice").hidden=false;renderProblem();
 </script></body></html>
