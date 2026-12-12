@@ -69,3 +69,8 @@ For each update record date, actual evidence, open issues, and the next observab
 ## 2026-12-12 — visual-first educator navigation
 - Extended the requested simpler UX to the adult portal and guide. Added local inline icons, labeled touch-friendly action links, a four-stage assessment/practice sequence, separate print links and collapsible secondary instructions. Approval, no learner data, adult-only forms/keys and independent assessment rules remain visible. Kept full facilitator guide and all six printable learner sheets unchanged in content; no new curriculum, data collection, scripts or dependencies.
 - Generator, structural and browser assertions updated. CI pending. Portal usability, physical devices, translation and educator review remain unverified. Evidence level 0; issue #2 remains the human validation gate.
+
+## 2026-12-12 — design system & bilingual educator-review intake
+- Verified PR #9 (`03af4b5`, visual-first educator portal) and PR #11 (`c74a9db`, `DESIGN.md`) merged on `main` with passing CI.
+- Added structured bilingual (EN/VI) GitHub Issue form `.github/ISSUE_TEMPLATE/educator-review.yml` enforcing zero child PII and explicit comparison against existing free alternatives (Khan Academy Vietnam, TaRL, printable worksheets) to reduce friction on the open human validation gate (issue #2).
+- `docs/index.html` and printable worksheets remain unchanged per pre-pilot scope discipline. Evidence level remains 0; next observable action is still one qualified educator walkthrough/review in issue #2.
