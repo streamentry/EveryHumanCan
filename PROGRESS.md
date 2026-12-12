@@ -69,3 +69,9 @@ For each update record date, actual evidence, open issues, and the next observab
 ## 2026-12-12 — visual-first educator navigation
 - Extended the requested simpler UX to the adult portal and guide. Added local inline icons, labeled touch-friendly action links, a four-stage assessment/practice sequence, separate print links and collapsible secondary instructions. Approval, no learner data, adult-only forms/keys and independent assessment rules remain visible. Kept full facilitator guide and all six printable learner sheets unchanged in content; no new curriculum, data collection, scripts or dependencies.
 - Generator, structural and browser assertions updated. CI pending. Portal usability, physical devices, translation and educator review remain unverified. Evidence level 0; issue #2 remains the human validation gate.
+
+- Verified [PR #9](https://github.com/streamentry/EveryHumanCan/pull/9) merged at `03af4b5e55131d4e1fdee0f03ea9a3fba1045e28`; [PR CI](https://github.com/streamentry/EveryHumanCan/actions/runs/48967823769) and [main CI](https://github.com/streamentry/EveryHumanCan/actions/runs/48967856669) passed.
+
+## 2026-12-12 — meaningful visual hints
+- Continued visual-first refinement on the existing module only. Replaced paragraph-only hints with on-demand place-value diagrams: ten-cell rods, separate dots and quantity-preserving exchange. Short bilingual captions provide the same information without requiring graphics. The final sum is not revealed by hints; no practice/assessment questions, worksheets, storage, network or dependency changes.
+- Added regression checks across all 24 exercises plus boundary cases (exactly 10 and 18 ones), language switching, hint reset, diagram counts and narrow browser layout. CI pending. Educational accuracy review and learner usability remain unverified; evidence level remains 0. Issue #2 remains open; no external outreach sent.

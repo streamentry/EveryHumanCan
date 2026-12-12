@@ -41,11 +41,25 @@ test('assessment keys and distinct practice items',()=>{
 
 test('practice interaction flow with minimal DOM stub',()=>{
  const nodes=new Map();
- const make=()=>({textContent:'',value:'',hidden:false,disabled:false,readOnly:false,children:[],options:[{},{},{}],events:{},focus(){},replaceChildren(){this.children=[];},append(x){this.children.push(x);},addEventListener(name,fn){this.events[name]=fn;}});
+ const make=()=>({textContent:'',value:'',hidden:false,disabled:false,readOnly:false,children:[],options:[{},{},{}],events:{},attributes:{},setAttribute(name,value){this.attributes[name]=value;},focus(){},replaceChildren(){this.children=[];},append(x){this.children.push(x);},addEventListener(name,fn){this.events[name]=fn;}});
  const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);};
  get('lesson-data').textContent=JSON.stringify(data);
  const document={getElementById:get,createElement:make,documentElement:{lang:'en'},title:''};
- runInNewContext(script,{document});
+ const stepsFor=runInNewContext(script+'\n;hintSteps',{document});
+ const value=groups=>groups.reduce((sum,g)=>sum+g.count*(g.kind==='rod'?10:1),0);
+ for(const p of [...data.exercises,{a:15,b:25},{a:19,b:29}]){
+  for(const l of Object.values(data.strings)){
+   const [tens,ones,regroup]=stepsFor(p,l);
+   const aO=p.a%10,bO=p.b%10;
+   assert.equal(value(tens.left),p.a-aO);assert.equal(value(tens.right),p.b-bO);
+   assert.equal(value(ones.left),aO);assert.equal(value(ones.right),bO);
+   assert.equal(value(regroup.left),aO+bO);assert.equal(value(regroup.right),aO+bO);
+   assert.equal(regroup.left[0].count,10);assert.equal(regroup.right[0].kind,'rod');assert.equal(regroup.right[0].count,1);
+   assert.equal(regroup.left[1].count,aO+bO-10);assert.equal(regroup.right[1].count,aO+bO-10);
+   assert.equal(regroup.text,l.hint3+(aO+bO)+' = 10 + '+(aO+bO-10));assert.equal(regroup.note,l.hint3Detail);
+   for(const step of [tens,ones,regroup])assert.ok(!step.text.includes('= '+(p.a+p.b)),'do not show final sum');
+  }
+ }
  assert.equal(get('problem').textContent,'27 + 15 = ?');
  assert.equal(get('example-panel').open,false);assert.equal(get('step-meter').value,1);assert.equal(get('check-text').textContent,data.strings.en.check);
  get('answer').value='';get('form').events.submit({preventDefault(){}});
@@ -53,13 +67,18 @@ test('practice interaction flow with minimal DOM stub',()=>{
  get('answer').value='41';get('form').events.submit({preventDefault(){}});
  assert.equal(get('feedback').textContent,data.strings.en.retry);assert.equal(get('feedback-help').hidden,false);assert.equal(get('feedback-ok').hidden,true);
  get('hint').events.click();assert.equal(get('hints').children.length,1);
+ const first=get('hints').children[0];assert.equal(first.children[0].textContent,'Tens: 20 + 10');
+ const picture=first.children[1];assert.equal(picture.attributes['aria-hidden'],'true');
+ assert.equal(picture.children[0].children[0].children.length,2);assert.equal(picture.children[2].children[0].children.length,1);
+ assert.ok(picture.children[0].children[0].children.every(rod=>rod.children.length===10));
  get('language').events.change({target:{value:'vi'}});assert.equal(document.documentElement.lang,'vi');
  assert.equal(get('hints').children.length,1);
+ assert.equal(get('hints').children[0].children[0].textContent,'Chục: 20 + 10');
  assert.equal(get('feedback').textContent,data.strings.vi.retry);
  assert.equal(get('session').options[0].textContent,'Buổi 1');assert.equal(get('hint-text').textContent,data.strings.vi.hint);
  get('answer').value='42';get('form').events.submit({preventDefault(){}});
  assert.equal(get('feedback').textContent,data.strings.vi.correct);assert.equal(get('next').hidden,false);assert.equal(get('check').hidden,true);assert.equal(get('feedback-ok').hidden,false);assert.equal(get('feedback-help').hidden,true);
- get('next').events.click();assert.equal(get('problem').textContent,'38 + 24 = ?');assert.equal(get('step-meter').value,2);assert.equal(get('check').hidden,false);
+ get('next').events.click();assert.equal(get('problem').textContent,'38 + 24 = ?');assert.equal(get('step-meter').value,2);assert.equal(get('check').hidden,false);assert.equal(get('hints').children.length,0);
  for(let i=1;i<8;i++)get('skip').events.click();
  assert.equal(get('complete').hidden,false);
  get('restart').events.click();assert.equal(get('problem').textContent,'27 + 15 = ?');
