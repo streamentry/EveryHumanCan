@@ -34,3 +34,20 @@ test('educator pack navigation works offline within docs directory',()=>{
   for(const m of html.matchAll(/href="([^"]+)"/g)){assert.ok(!m[1].includes(':'));assert.ok(existsSync(new URL(m[1],base)),m[1]);}
  }
 });
+
+
+test('visual educator navigation uses labeled local links and keeps safeguards visible',()=>{
+ const portal=read('docs/educators/index.html');
+ assert.match(portal,/<body class="portal">/);
+ assert.match(portal,/Draft v0\.2 — educator review and local safeguarding approval required before learner use/);
+ assert.match(portal,/Learning benefit not yet established/);
+ assert.match(portal,/No hints, calculator or feedback/);
+ assert.match(portal,/Keep future forms and keys with adults/);
+ const stages=portal.match(/<ol class="sequence">([\s\S]*?)<\/ol>/)?.[1];
+ assert.ok(stages);assert.equal((stages.match(/<li>/g)||[]).length,4);
+ assert.ok(stages.indexOf('Baseline')<stages.indexOf('Practice')&&stages.indexOf('Practice')<stages.indexOf('14–21 days'));
+ const anchors=[...portal.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)];assert.equal(anchors.length,8);
+ for(const [,content] of anchors){assert.match(content,/<svg[^>]*aria-hidden="true"[^>]*focusable="false"/);assert.match(content,/<span lang="en">[^<]+<\/span>/);assert.match(content,/<span class="vi" lang="vi">[^<]+<\/span>/);}
+ assert.equal((portal.match(/<details>/g)||[]).length,2);
+ assert.doesNotMatch(portal,/data-key=/);
+});

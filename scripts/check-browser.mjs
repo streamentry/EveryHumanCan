@@ -148,6 +148,25 @@ try{
  console.log('PASS offline learner flow, EN/VI, three sessions, keyboard Enter/focus, 320/360/768px layouts');
  await navigate('educators/index.html');
  await layout('educator index',320,800);
+ for(const width of [360,768,320])await layout('visual educator portal',width,800);
+ const portalControls=await evaluate('[...document.querySelectorAll("main a,main summary")].map(e=>({h:e.getBoundingClientRect().height,w:e.getBoundingClientRect().width,icon:!!e.querySelector("svg[aria-hidden=true]"),en:!!e.querySelector("[lang=en]"),vi:!!e.querySelector("[lang=vi]")}))');
+ eq(portalControls.length,10,'eight links and two disclosure controls');
+ assert.ok(portalControls.every(c=>c.h>=48&&c.w>=48&&c.icon&&c.en&&c.vi),'educator controls have bilingual labels, icons and large tap targets');
+ const doc=await call('DOM.getDocument',{depth:0});
+ const {nodeId}=await call('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'a[href="guide.html"]'});
+ const {nodes}=await call('Accessibility.getPartialAXTree',{nodeId,fetchRelatives:false});
+ const guideLink=nodes.find(n=>n.role?.value==='link'&&!n.ignored);
+ assert.ok(guideLink?.name?.value.includes('Adult guide & keys')&&guideLink.name.value.includes('Hướng dẫn'),'guide link accessible name');
+ const initial=await evaluate('[...document.querySelectorAll("details")].every(d=>!d.open)');
+ assert.ok(initial,'optional educator details initially collapsed');
+ for(const i of [0,1]){
+  await evaluate('document.querySelectorAll("details summary")['+i+'].click()');
+  assert.ok(await evaluate('document.querySelectorAll("details")['+i+'].open'),'educator disclosure expands');
+  await layout('expanded educator details',320,800);
+  await evaluate('document.querySelectorAll("details summary")['+i+'].click()');
+ }
+ assert.ok(await evaluate('document.querySelector(".banner").getClientRects().length>0'),'approval warning visible');
+
  const links=await evaluate('[...document.querySelectorAll("a")].map(a=>a.getAttribute("href"))');
  assert.ok(links.includes('guide.html')&&links.includes('../index.html')&&links.filter(x=>x.startsWith('print/')).length===6);
  await navigate('educators/guide.html');await layout('adult guide',320,800);
