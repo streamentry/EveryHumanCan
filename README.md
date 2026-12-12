@@ -20,7 +20,7 @@ Our test is simple: **what can a person do independently after the support is re
 
 ## Adult educator review invited
 
-We are seeking feedback from qualified adult educators on whether this small offline pack fills an actual gap compared with existing free resources. The [additionality audit](strategy/ADDITIONALITY.md) shows substantial overlap with established alternatives. Please review the [educator pack](docs/educators/index.html) using the ZIP instructions above and discuss non-identifying feedback in [issue #2](https://github.com/streamentry/EveryHumanCan/issues/2). Do not include child data, private school information or contact details. No learner recruitment or effectiveness claims.
+We are seeking feedback from qualified adult educators on whether this small offline pack fills an actual gap compared with existing free resources. The [additionality audit](strategy/ADDITIONALITY.md) shows substantial overlap with established alternatives. Please review the [educator pack](docs/educators/index.html) using the ZIP instructions above. Submit a [structured bilingual educator review](https://github.com/streamentry/EveryHumanCan/issues/new?template=educator-review.yml) or discuss non-identifying feedback in [issue #2](https://github.com/streamentry/EveryHumanCan/issues/2). A GitHub account is needed to submit an issue, not to use the offline activity. Do not include child data, private school information or contact details. No learner recruitment or effectiveness claims.
 
 **Mời giáo viên và người có chuyên môn giáo dục góp ý:** Chúng tôi muốn biết bộ tài liệu ngoại tuyến nhỏ này có giải quyết khó khăn thực tế mà học liệu miễn phí hiện có chưa đáp ứng hay không. Xin xem bản dự thảo và góp ý tại issue #2; không cung cấp thông tin cá nhân của trẻ hoặc hồ sơ nhà trường. Chưa có phê duyệt để thử nghiệm với trẻ.
 
@@ -44,7 +44,7 @@ Printable HTML is generated from the worksheet Markdown: `node scripts/build-edu
 
 With Chrome/Chromium installed, run `node scripts/check-browser.mjs` for an offline real-browser smoke check. CI executes the same check. This tests narrow viewports, keyboard submission/focus and single-page A4/Letter print generation for each worksheet, not a full accessibility audit or physical printer test.
 
-See [technical architecture](strategy/ARCHITECTURE.md), [design system](DESIGN.md), and the [bilingual educator review form](https://github.com/streamentry/EveryHumanCan/issues/new?template=educator-review.yml) (adult feedback only, no child PII).
+See [technical architecture](strategy/ARCHITECTURE.md) and the [design system](DESIGN.md) for hosting, accessibility and extension guidance.
 
 ## Commitments
 

@@ -114,9 +114,19 @@ try{
  await enter('41');eq(await get('feedback'),lesson.strings.en.retry,'wrong answer');
  for(let n=1;n<=3;n++){await click('hint');eq(await evaluate('document.getElementById("hints").children.length'),n,'hint '+n);}
  eq(await get('hint','disabled'),true,'hint limit');
+ const readHintShapes=()=>evaluate('Array.from(document.querySelectorAll("#hints .hint-visual"),v=>({hidden:v.getAttribute("aria-hidden"),sides:[v.children[0],v.children[2]].map(side=>({rods:side.querySelectorAll(".hint-rod").length,dots:side.querySelectorAll(".hint-dot").length,rodCells:[...side.querySelectorAll(".hint-rod")].map(r=>r.children.length)}))}))');
+ const shapes=await readHintShapes();
+ assert.deepEqual(shapes.map(v=>v.sides.map(s=>[s.rods,s.dots])),[[[2,0],[1,0]],[[0,7],[0,5]],[[0,12],[1,2]]],'correct place-value representations for first exercise');
+ assert.ok(shapes.every(v=>v.hidden==='true'&&v.sides.every(s=>s.rodCells.every(n=>n===10))),'decorative diagrams; ten cells per rod');
+ assert.ok((await get('hints')).includes('Regroup: 12 = 10 + 2'),'accessible text equivalent');
+ assert.ok(!(await get('hints')).includes('= 42'),'hints do not reveal final answer');
+ await layout('all visual hints',320,800);
+
  await select('language','vi');
  eq(await evaluate('document.documentElement.lang'),'vi','document language');
  eq(await get('feedback'),lesson.strings.vi.retry,'localized feedback preserved');
+ assert.deepEqual(await readHintShapes(),shapes,'language switch preserves diagrams');
+ assert.ok((await get('hints')).includes('Đổi chục: 12 = 10 + 2'),'localized regrouping text');
  await checkAnswerContext(lesson.strings.vi.answer,'Bài 1 trên 8','27 + 15 = ?');
  for(const id of ['check','skip'])await checkVisualControl(id,lesson.strings.vi[id]);
  await layout('Vietnamese practice',320,800);
@@ -130,6 +140,7 @@ try{
  eq(await evaluate('document.activeElement.id'),'answer','next focus');
  await checkAnswerContext(lesson.strings.vi.answer,'Bài 2 trên 8','38 + 24 = ?');
  eq(await get('step-meter','value'),2,'next question position');
+ eq(await evaluate('document.getElementById("hints").children.length'),0,'next question clears hints');
  await checkVisualControl('hint',lesson.strings.vi.hint);
  for(let n=1;n<8;n++)await click('skip');
  eq(await get('complete','hidden'),false,'completed session');

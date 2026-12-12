@@ -63,3 +63,10 @@ All icons are inline `24×24` stroke SVGs (`stroke-width="1.9"`, `aria-hidden="t
 - **Zero storage / zero network / zero child PII.** All DOM updates use `textContent` (never `innerHTML`).
 - **Print-ready:** `@media print` hides interactive controls cleanly; adult answer keys are never bundled with learner practice files.
 - **Verification:** `node --test` (arithmetic, EN/VI parity, CSP/security, answer-leakage, and accessibility checks).
+
+## 5. Progressive mathematical visuals
+
+- Tens use rods with ten equal visible cells; ones use individual dots. Regrouping exchanges ten dots for one rod and preserves remaining units.
+- Generate diagram counts and localized captions from the same arithmetic decomposition. Graphics are decorative to assistive technology only when equivalent information is available in text.
+- Reveal hints on request; do not display the final sum. Test each practice item, including boundary cases of exactly ten and eighteen ones. Keep touch targets and keyboard context intact.
+- Copy budgets are guidelines; preserve mathematical meaning, accessibility context and safety notices. Visual hints remain a draft usability hypothesis until educator review.

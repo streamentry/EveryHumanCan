@@ -74,3 +74,13 @@ For each update record date, actual evidence, open issues, and the next observab
 - Verified PR #9 (`03af4b5`, visual-first educator portal) and PR #11 (`c74a9db`, `DESIGN.md`) merged on `main` with passing CI.
 - Added structured bilingual (EN/VI) GitHub Issue form `.github/ISSUE_TEMPLATE/educator-review.yml` enforcing zero child PII and explicit comparison against existing free alternatives (Khan Academy Vietnam, TaRL, printable worksheets) to reduce friction on the open human validation gate (issue #2).
 - `docs/index.html` and printable worksheets remain unchanged per pre-pilot scope discipline. Evidence level remains 0; next observable action is still one qualified educator walkthrough/review in issue #2.
+
+- Verified [PR #9](https://github.com/streamentry/EveryHumanCan/pull/9) merged at `03af4b5e55131d4e1fdee0f03ea9a3fba1045e28`; [PR CI](https://github.com/streamentry/EveryHumanCan/actions/runs/48967823769) and [main CI](https://github.com/streamentry/EveryHumanCan/actions/runs/48967856669) passed.
+
+## 2026-12-12 — meaningful visual hints
+- Continued visual-first refinement on the existing module only. Replaced paragraph-only hints with on-demand place-value diagrams: ten-cell rods, separate dots and quantity-preserving exchange. Short bilingual captions provide the same information without requiring graphics. The final sum is not revealed by hints; no practice/assessment questions, worksheets, storage, network or dependency changes.
+- Added regression checks across all 24 exercises plus boundary cases (exactly 10 and 18 ones), language switching, hint reset, diagram counts and narrow browser layout. CI pending. Educational accuracy review and learner usability remain unverified; evidence level remains 0. Issue #2 remains open; no external outreach sent.
+
+- Reconciled PR #10 with newer main commits #11 (design system), #12 (educator-review form), and #13 (CLAUDE.md symlink). Original [PR #10 CI](https://github.com/streamentry/EveryHumanCan/actions/runs/48975324102) passed. Preserved both progress-log histories, aligned DESIGN.md with quantitative visuals, and linked the bilingual educator-review form from README. Combined-tree CI pending; no educator feedback yet.
+
+- [PR #14](https://github.com/streamentry/EveryHumanCan/pull/14) passed [CI](https://github.com/streamentry/EveryHumanCan/actions/runs/48977872384) and was merged at `13a8744c5e87453f50e952fd475cb1623f361ea5`. Preserve its 30-second Chrome cold-start timeout and README design link; educator form link remains in the adult-review invitation. Recheck combined branch.
