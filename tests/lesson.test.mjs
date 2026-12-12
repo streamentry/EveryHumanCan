@@ -47,18 +47,19 @@ test('practice interaction flow with minimal DOM stub',()=>{
  const document={getElementById:get,createElement:make,documentElement:{lang:'en'},title:''};
  runInNewContext(script,{document});
  assert.equal(get('problem').textContent,'27 + 15 = ?');
+ assert.equal(get('example-panel').open,false);assert.equal(get('step-meter').value,1);assert.equal(get('check-text').textContent,data.strings.en.check);
  get('answer').value='';get('form').events.submit({preventDefault(){}});
  assert.equal(get('feedback').textContent,data.strings.en.invalid);
  get('answer').value='41';get('form').events.submit({preventDefault(){}});
- assert.equal(get('feedback').textContent,data.strings.en.retry);
+ assert.equal(get('feedback').textContent,data.strings.en.retry);assert.equal(get('feedback-help').hidden,false);assert.equal(get('feedback-ok').hidden,true);
  get('hint').events.click();assert.equal(get('hints').children.length,1);
  get('language').events.change({target:{value:'vi'}});assert.equal(document.documentElement.lang,'vi');
  assert.equal(get('hints').children.length,1);
  assert.equal(get('feedback').textContent,data.strings.vi.retry);
- assert.equal(get('session').options[0].textContent,'Buổi 1');
+ assert.equal(get('session').options[0].textContent,'Buổi 1');assert.equal(get('hint-text').textContent,data.strings.vi.hint);
  get('answer').value='42';get('form').events.submit({preventDefault(){}});
- assert.equal(get('feedback').textContent,data.strings.vi.correct);assert.equal(get('next').hidden,false);
- get('next').events.click();assert.equal(get('problem').textContent,'38 + 24 = ?');
+ assert.equal(get('feedback').textContent,data.strings.vi.correct);assert.equal(get('next').hidden,false);assert.equal(get('check').hidden,true);assert.equal(get('feedback-ok').hidden,false);assert.equal(get('feedback-help').hidden,true);
+ get('next').events.click();assert.equal(get('problem').textContent,'38 + 24 = ?');assert.equal(get('step-meter').value,2);assert.equal(get('check').hidden,false);
  for(let i=1;i<8;i++)get('skip').events.click();
  assert.equal(get('complete').hidden,false);
  get('restart').events.click();assert.equal(get('problem').textContent,'27 + 15 = ?');
@@ -90,4 +91,14 @@ test('answer input references current problem and progress',()=>{
  assert.match(html,/<h2\b[^>]*\bid="progress"/);
  assert.match(html,/<p\b[^>]*\bid="problem"/);
  assert.match(html,/<label\b[^>]*\bfor="answer"/);
+});
+
+test('visual controls retain visible labels and decorative inline icons',()=>{
+ for(const id of ['check','hint','next','skip','restart']){
+  const button=html.match(new RegExp('<button id="'+id+'"[^>]*>([\\s\\S]*?)<\\/button>'))?.[1];
+  assert.ok(button,id);assert.match(button,/<svg[^>]*aria-hidden="true"[^>]*focusable="false"/);assert.match(button,new RegExp('<span id="'+id+'-text">[^<]+<\\/span>'));
+ }
+ assert.match(html,/<details id="example-panel"[^>]*open>/);assert.match(html,/<progress id="step-meter"[^>]*aria-hidden="true"/);
+ assert.match(html,/50 \+ 12 = 60 \+ 2 = 62/);
+ assert.doesNotMatch(html,/<svg[^>]*(?:src|href)=/i);
 });

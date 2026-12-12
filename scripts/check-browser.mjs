@@ -64,6 +64,17 @@ async function checkAnswerContext(expectedLabel,expectedProgress,expectedProblem
  assert.ok(description.includes(expectedProgress),'accessible progress: '+description);
  assert.ok(description.includes(expectedProblem),'accessible equation: '+description);
 }
+
+async function checkVisualControl(id,expected){
+ const doc=await call('DOM.getDocument',{depth:0});
+ const {nodeId}=await call('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'#'+id});
+ const {nodes}=await call('Accessibility.getPartialAXTree',{nodeId,fetchRelatives:false});
+ const button=nodes.find(node=>node.role?.value==='button'&&!node.ignored);
+ assert.ok(button,'accessible button '+id);
+ eq(button.name?.value,expected,'button accessible name '+id);
+ const shape=await evaluate('(()=>{const b=document.getElementById('+JSON.stringify(id)+');const r=b.getBoundingClientRect();return {height:r.height,width:r.width,icon:!!b.querySelector("svg[aria-hidden=true]"),label:b.querySelector("span").textContent}})()');
+ assert.ok(shape.height>=48&&shape.width>=48&&shape.icon&&shape.label===expected,'visible icon and 48px touch target '+id);
+}
 async function enter(value){
  await evaluate('document.getElementById("answer").focus();document.getElementById("answer").value='+JSON.stringify(value));
  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});
@@ -91,6 +102,14 @@ try{
  const lesson=await evaluate('JSON.parse(document.getElementById("lesson-data").textContent)');
  eq(await get('problem'),'27 + 15 = ?','first exercise');
  await checkAnswerContext(lesson.strings.en.answer,'Problem 1 of 8','27 + 15 = ?');
+ eq(await get('example-panel','open'),false,'example initially collapsed');
+ eq(await get('step-meter','value'),1,'initial position');
+ await evaluate('document.querySelector("#example-panel summary").click()');
+ eq(await get('example-panel','open'),true,'example can expand');
+ await layout('expanded example',320,800);
+ await evaluate('document.querySelector("#example-panel summary").click()');
+ eq(await get('example-panel','open'),false,'example can collapse');
+ for(const id of ['check','hint','skip'])await checkVisualControl(id,lesson.strings.en[id]);
  await enter('');eq(await get('feedback'),lesson.strings.en.invalid,'empty input');
  await enter('41');eq(await get('feedback'),lesson.strings.en.retry,'wrong answer');
  for(let n=1;n<=3;n++){await click('hint');eq(await evaluate('document.getElementById("hints").children.length'),n,'hint '+n);}
@@ -99,14 +118,19 @@ try{
  eq(await evaluate('document.documentElement.lang'),'vi','document language');
  eq(await get('feedback'),lesson.strings.vi.retry,'localized feedback preserved');
  await checkAnswerContext(lesson.strings.vi.answer,'Bài 1 trên 8','27 + 15 = ?');
+ for(const id of ['check','skip'])await checkVisualControl(id,lesson.strings.vi[id]);
  await layout('Vietnamese practice',320,800);
  await enter('42');eq(await get('feedback'),lesson.strings.vi.correct,'correct answer');
  eq(await evaluate('document.activeElement.id'),'next','keyboard submission moves focus');
+ eq(await get('check','hidden'),true,'single primary action');
+ await checkVisualControl('next',lesson.strings.vi.next);
  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});
  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  eq(await get('problem'),'38 + 24 = ?','next via keyboard');
  eq(await evaluate('document.activeElement.id'),'answer','next focus');
  await checkAnswerContext(lesson.strings.vi.answer,'Bài 2 trên 8','38 + 24 = ?');
+ eq(await get('step-meter','value'),2,'next question position');
+ await checkVisualControl('hint',lesson.strings.vi.hint);
  for(let n=1;n<8;n++)await click('skip');
  eq(await get('complete','hidden'),false,'completed session');
  eq(await evaluate('document.activeElement.id'),'done','completion focus');
