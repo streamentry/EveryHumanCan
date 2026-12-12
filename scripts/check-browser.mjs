@@ -46,7 +46,7 @@ async function navigate(path){
 async function layout(label,width,height){
  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
  const measured=await evaluate('({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})');
- assert.ok(measured.w>0 && measured.scroll<=measured.w+1,label+' horizontal overflow: '+JSON.stringify(measured));
+ assert.ok(Math.abs(measured.w-width)<=1 && measured.scroll<=measured.w+1,label+' horizontal overflow: '+JSON.stringify(measured));
 }
 const eq=(actual,expected,label)=>assert.equal(actual,expected,label);
 const get=(id,prop='textContent')=>evaluate('document.getElementById('+JSON.stringify(id)+')['+JSON.stringify(prop)+']');
