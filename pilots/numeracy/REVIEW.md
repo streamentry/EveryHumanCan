@@ -7,7 +7,7 @@
 - [ ] Competent English and Vietnamese reviewers approve wording.
 - [ ] Adult walkthrough of all sessions, wrong/correct/invalid input, hints, skip, restart, language switch.
 - [ ] Low-cost phone, keyboard, focus order, screen reader, 200% zoom, contrast and small-display checks; no accessibility conformance claim.
-- [ ] Saved HTML opens offline; verify no remote network calls; print all six sheets.
+- [ ] Saved HTML opens offline; verify no remote network calls; print all six standalone HTML sheets separately at A4/Letter size, confirm no clipping and no answer keys; open the complete educator pack offline.
 - [ ] Automated checks passed on the proposed commit.
 - [ ] Institution approval, adult supervision, consent/assent, accommodations and withdrawal/stop procedures confirmed.
 - [ ] Secure local data retention/deletion and aggregate disclosure rules approved; no learner data in AI or GitHub.

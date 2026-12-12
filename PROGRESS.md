@@ -16,3 +16,7 @@ For each update record date, actual evidence, open issues, and the next observab
 - Generation preflight verified all 48 practice/assessment pairs unique, regrouping, sums below 100, assessment keys correct. Node execution and real browser checks pending verification. No educators contacted; no reviews or pilot outcomes. Evidence level 0. Next: first adult interview, review and adult walkthrough.
 
 - Verification: PR #1 merged into main at `ed15ab4e61a574a6fa49c28b19705b41776380f0`. [GitHub Actions PR run](https://github.com/streamentry/EveryHumanCan/actions/runs/48954915956) completed successfully, including `node --test` on Node 22. Local clone was unavailable due to DNS in the execution environment. Real-device and human review remain outstanding. Next gate tracked in https://github.com/streamentry/EveryHumanCan/issues/2.
+
+## 2026-12-12 — portable educator pack
+- Added standalone bilingual educator landing page, adult-only reference, six separate printable HTML worksheets, deterministic generator and regression tests. All 48 source question pairs checked for uniqueness and valid regrouping; no answer keys on learner sheets. Ready for adult review, not approved for children.
+- Distribution: download repository ZIP, extract, open `docs/educators/index.html`; no server or installation. Real print output and device/accessibility checks remain pending; CI results must be verified. No outreach or actual pilot results yet. Evidence level remains 0; next gate is issue #2.
