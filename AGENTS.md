@@ -21,3 +21,6 @@ Tests pass or limitations are disclosed; new content has a source/license and qu
 
 ## Long-horizon mission loop
 At every handoff, distinguish artifact completion, adult-reviewed usability, learner outcomes and replicated evidence. Advance the earliest unresolved evidence gate, rather than equating more features with impact. Check open issues and verified results; if the next step requires a human review or external consent, prepare the smallest useful handoff and explicitly record the blocker. Never claim the universal mission has been completed or invent feedback. Change worksheet Markdown first, regenerate the offline pack, and run tests. Avoid expanding the curriculum without observed demand or evidence of a missing capability.
+
+
+If human validation blocks the pilot, an alternative useful workstream is a documented, genuinely unserved upstream contribution in an established education public good. Respect upstream contributor and AI policies, existing volunteers, maintainer assignment and user authorization for any external communication. Do not compete for an occupied issue, mass-submit patches, or claim user impact from an upstream merge. If neither the pilot nor an upstream contribution can advance, report the blocker without creating redundant changes.

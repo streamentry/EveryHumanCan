@@ -44,3 +44,8 @@ For each update record date, actual evidence, open issues, and the next observab
 - Clarify adult-only ZIP vs. learner-only single practice HTML and individual assessment handout. No new curriculum, outreach, learner data or impact claims. Issue #2 remains the real-world blocker.
 
 - Verified: [PR #6](https://github.com/streamentry/EveryHumanCan/pull/6) merged at `f510f63009c2343e281808eba5867ad248348a6c` after [CI](https://github.com/streamentry/EveryHumanCan/actions/runs/48959898623) succeeded. All six worksheets generated one page in both A4 and Letter (12 print cases); the automated checks retained eight visible questions, ten working areas, and minimum font/space sizes. No physical printer or educator review. Evidence level remains 0. No new feedback on issue #2 as of this check. Next gate is still qualified educator comparison and review.
+
+## 2026-12-12 — upstream contribution screening
+- Verified main CI passed: https://github.com/streamentry/EveryHumanCan/actions/runs/48959948715. All prior PRs merged at this checkpoint; issue #2 has no comments or new educator evidence.
+- Checked Learning Equality's current contributor rules and seven unassigned help-wanted Kolibri issues; all had pending interest from other contributors. No outside contact, patch, assignment or PR. Documented precise screening criteria and source links in strategy/DISTRIBUTION.md. Studio query unavailable; no broad claim about all opportunities.
+- Decision: avoid duplication or competing with existing volunteers. Recheck appropriate new upstream opportunities when useful; do not manufacture activity. N01 evidence level stays 0. Human action remains one qualified educator's comparison walkthrough; no pilot or mission completion claimed.
