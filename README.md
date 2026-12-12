@@ -36,6 +36,8 @@ node --test
 
 Printable HTML is generated from the worksheet Markdown: `node scripts/build-educator-pack.mjs` (regenerate) or `node scripts/build-educator-pack.mjs --check` (verify). Public hosting is not yet configured; opening locally is supported.
 
+With Chrome/Chromium installed, run `node scripts/check-browser.mjs` for an offline real-browser smoke check. CI executes the same check. This tests narrow viewports, keyboard submission/focus and print generation, not a full accessibility audit or physical printer test.
+
 See [technical architecture](strategy/ARCHITECTURE.md) for hosting, accessibility and extension guidance.
 
 ## Commitments

@@ -23,3 +23,9 @@ For each update record date, actual evidence, open issues, and the next observab
 
 - Verification: PR #3 merged at `57fb865e9e8f9c3a5f172d357900f5c300363d97`; [PR CI run](https://github.com/streamentry/EveryHumanCan/actions/runs/48955136131) passed including Node tests. No browser/printer or educator approval claim.
 - Added sourced distribution routes, additionality tests and external quality-review reference in strategy/DISTRIBUTION.md. No external organization contacted; no affiliations assumed. Evidence level remains 0. Next observable action: conduct one adult discovery interview and ask for a walkthrough of the offline educator pack. Issue #2 remains open.
+
+## 2026-12-12 — real-browser verification gate
+- Added dependency-free Chromium smoke checks to CI: simulated offline file access; all three sessions, keyboard submission/focus, hints, restart and bilingual feedback; narrow viewports; educator navigation; print generation for all six worksheets in A4/Letter; no HTTP(S) requests or uncaught script errors expected.
+- Verification pending CI. Local GitHub clone blocked by DNS. Automated checks do not establish real low-end device performance, screen-reader conformance, physical print legibility, educator review, or learning impact. Evidence level remains 0. Issue #2 remains the human validation gate.
+
+- First browser CI detected a real 320px educator landing-page overflow (scroll width 395px); learner flow passed. Updated generated educator pages and canonical stylesheet for safe text wrapping and grid min-width; tightened viewport assertion. Retest required before merge. Failure: https://github.com/streamentry/EveryHumanCan/actions/runs/48955690395.
