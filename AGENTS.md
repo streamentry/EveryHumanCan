@@ -24,3 +24,7 @@ At every handoff, distinguish artifact completion, adult-reviewed usability, lea
 
 
 If human validation blocks the pilot, an alternative useful workstream is a documented, genuinely unserved upstream contribution in an established education public good. Respect upstream contributor and AI policies, existing volunteers, maintainer assignment and user authorization for any external communication. Do not compete for an occupied issue, mass-submit patches, or claim user impact from an upstream merge. If neither the pilot nor an upstream contribution can advance, report the blocker without creating redundant changes.
+
+
+## Visual-first learner experience
+Use a simple, consistent icon vocabulary, one clear primary action, large touch targets (target at least 48 CSS px), a visible question and short localized labels. Icons supplement text, not replace it where meaning is ambiguous. Keep worked examples and optional adult/privacy explanations in accessible native disclosures; keep material safety/draft warnings visible. Prefer equations and meaningful visuals to paragraphs. Do not remove essential learning explanations, keyboard focus, accessible names or screen-reader context. Progress means position in a session, not mastery or a reward. Test both languages at narrow viewports, keyboard and accessibility-tree behavior, and offline operation. Treat simpler UX as a usability hypothesis until observed with real users.
