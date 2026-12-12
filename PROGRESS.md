@@ -14,3 +14,5 @@ For each update record date, actual evidence, open issues, and the next observab
 - Three distinct sessions (24 practice items), six bilingual printable sheets, educator guide, prerequisite screen, discovery sprint, approval checklist and local preregistration template.
 - Preserve feedback across language changes; session selector/reset; network-blocking CSP; tests for print parity and session flow.
 - Generation preflight verified all 48 practice/assessment pairs unique, regrouping, sums below 100, assessment keys correct. Node execution and real browser checks pending verification. No educators contacted; no reviews or pilot outcomes. Evidence level 0. Next: first adult interview, review and adult walkthrough.
+
+- Verification: PR #1 merged into main at `ed15ab4e61a574a6fa49c28b19705b41776380f0`. [GitHub Actions PR run](https://github.com/streamentry/EveryHumanCan/actions/runs/48954915956) completed successfully, including `node --test` on Node 22. Local clone was unavailable due to DNS in the execution environment. Real-device and human review remain outstanding. Next gate tracked in https://github.com/streamentry/EveryHumanCan/issues/2.
