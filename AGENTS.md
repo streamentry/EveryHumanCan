@@ -18,3 +18,6 @@ No child personal data or learner-level results in public repo, prompts or test 
 
 ## Definition of done
 Tests pass or limitations are disclosed; new content has a source/license and qualified educator review before pilot release; localization receives competent review; independent assessment stays separate from practice; accessibility and offline checks documented. Unreviewed work is explicitly labeled draft. A real-world outcome is never inferred from code completion.
+
+## Long-horizon mission loop
+At every handoff, distinguish artifact completion, adult-reviewed usability, learner outcomes and replicated evidence. Advance the earliest unresolved evidence gate, rather than equating more features with impact. Check open issues and verified results; if the next step requires a human review or external consent, prepare the smallest useful handoff and explicitly record the blocker. Never claim the universal mission has been completed or invent feedback. Change worksheet Markdown first, regenerate the offline pack, and run tests. Avoid expanding the curriculum without observed demand or evidence of a missing capability.

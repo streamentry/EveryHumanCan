@@ -13,7 +13,8 @@ Our test is simple: **what can a person do independently after the support is re
 - [Evidence register](strategy/EVIDENCE.md) — sources, limitations and hypotheses.
 - [Impact measurement](strategy/IMPACT.md) — outcomes, denominators and reporting.
 - [First pilot](pilots/numeracy/PROTOCOL.md) — foundational numeracy with adult facilitators.
-- [Educator pack](pilots/numeracy/FACILITATOR_GUIDE.md) — [print sheets](pilots/numeracy/print/README.md), [readiness review](pilots/numeracy/REVIEW.md), [discovery sprint](pilots/numeracy/DISCOVERY.md).
+- [Offline educator pack (browser/print)](docs/educators/index.html) — download the [repository ZIP](https://github.com/streamentry/EveryHumanCan/archive/refs/heads/main.zip), extract, then open `docs/educators/index.html`. Keep the entire `docs` folder together.
+- [Educator source guide](pilots/numeracy/FACILITATOR_GUIDE.md) — [print sheets](pilots/numeracy/print/README.md), [readiness review](pilots/numeracy/REVIEW.md), [discovery sprint](pilots/numeracy/DISCOVERY.md).
 - [Offline bilingual prototype](docs/index.html) — open the saved HTML file in a browser.
 - [Contributing](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
 
@@ -27,11 +28,13 @@ Initial focus: learners aged 8–12 who have not mastered foundational numeracy.
 
 Download `docs/index.html` (or clone this repository) and open it in any modern browser. No dependencies, account, backend, model API, or connection needed after download.
 
-Run repository checks with Node.js 22+:
+Run repository checks with Node.js 22+ (no npm install):
 
 ```sh
 node --test
 ```
+
+Printable HTML is generated from the worksheet Markdown: `node scripts/build-educator-pack.mjs` (regenerate) or `node scripts/build-educator-pack.mjs --check` (verify). Public hosting is not yet configured; opening locally is supported.
 
 See [technical architecture](strategy/ARCHITECTURE.md) for hosting, accessibility and extension guidance.
 

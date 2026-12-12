@@ -24,3 +24,6 @@ Static content reduces attack surface but not all risk. Avoid untrusted HTML, de
 
 ## N01 v0.2
 Three explicit sessions, 24 distinct practice items; printable sheets and separate independent assessment forms. Tests check parity. Session selection resets in-memory state. CSP restricts network connections and form actions; inline script/style remain necessary for single-file portability. No browser or accessibility validation implied.
+
+## Offline educator distribution
+`docs/educators/` is a browsable, printable static pack. The worksheet Markdown is canonical; the dependency-free Node generator builds separate HTML sheets and adult keys, committed to the repository so educators need no Node installation. Tests verify deterministic output, exact question parity, computed keys and local navigation. Keep the `docs` directory together for offline use. This is not a secure assessment system; adult-only pages must not be distributed to learners. Browser print/low-end device checks and educator/localization approval are still required.
