@@ -52,6 +52,18 @@ const eq=(actual,expected,label)=>assert.equal(actual,expected,label);
 const get=(id,prop='textContent')=>evaluate('document.getElementById('+JSON.stringify(id)+')['+JSON.stringify(prop)+']');
 const click=id=>evaluate('document.getElementById('+JSON.stringify(id)+').click()');
 const select=(id,value)=>evaluate('(()=>{const el=document.getElementById('+JSON.stringify(id)+');el.value='+JSON.stringify(value)+';el.dispatchEvent(new Event("change",{bubbles:true}));})()');
+async function checkAnswerContext(expectedLabel,expectedProgress,expectedProblem){
+ const doc=await call('DOM.getDocument',{depth:0});
+ const {nodeId}=await call('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'#answer'});
+ assert.ok(nodeId,'answer field exists');
+ const {nodes}=await call('Accessibility.getPartialAXTree',{nodeId,fetchRelatives:false});
+ const answer=nodes.find(node=>node.role?.value==='textbox');
+ assert.ok(answer&&!answer.ignored,'answer exposed as an accessible textbox');
+ eq(answer.name?.value,expectedLabel,'localized accessible answer name');
+ const description=answer.description?.value??'';
+ assert.ok(description.includes(expectedProgress),'accessible progress: '+description);
+ assert.ok(description.includes(expectedProblem),'accessible equation: '+description);
+}
 async function enter(value){
  await evaluate('document.getElementById("answer").focus();document.getElementById("answer").value='+JSON.stringify(value));
  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:'\r',unmodifiedText:'\r'});
@@ -78,6 +90,7 @@ try{
  await layout('practice',360,800);
  const lesson=await evaluate('JSON.parse(document.getElementById("lesson-data").textContent)');
  eq(await get('problem'),'27 + 15 = ?','first exercise');
+ await checkAnswerContext(lesson.strings.en.answer,'Problem 1 of 8','27 + 15 = ?');
  await enter('');eq(await get('feedback'),lesson.strings.en.invalid,'empty input');
  await enter('41');eq(await get('feedback'),lesson.strings.en.retry,'wrong answer');
  for(let n=1;n<=3;n++){await click('hint');eq(await evaluate('document.getElementById("hints").children.length'),n,'hint '+n);}
@@ -85,6 +98,7 @@ try{
  await select('language','vi');
  eq(await evaluate('document.documentElement.lang'),'vi','document language');
  eq(await get('feedback'),lesson.strings.vi.retry,'localized feedback preserved');
+ await checkAnswerContext(lesson.strings.vi.answer,'Bài 1 trên 8','27 + 15 = ?');
  await layout('Vietnamese practice',320,800);
  await enter('42');eq(await get('feedback'),lesson.strings.vi.correct,'correct answer');
  eq(await evaluate('document.activeElement.id'),'next','keyboard submission moves focus');
@@ -92,6 +106,7 @@ try{
  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
  eq(await get('problem'),'38 + 24 = ?','next via keyboard');
  eq(await evaluate('document.activeElement.id'),'answer','next focus');
+ await checkAnswerContext(lesson.strings.vi.answer,'Bài 2 trên 8','38 + 24 = ?');
  for(let n=1;n<8;n++)await click('skip');
  eq(await get('complete','hidden'),false,'completed session');
  eq(await evaluate('document.activeElement.id'),'done','completion focus');
