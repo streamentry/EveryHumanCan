@@ -13,6 +13,7 @@ Our test is simple: **what can a person do independently after the support is re
 - [Evidence register](strategy/EVIDENCE.md) — sources, limitations and hypotheses.
 - [Impact measurement](strategy/IMPACT.md) — outcomes, denominators and reporting.
 - [First pilot](pilots/numeracy/PROTOCOL.md) — foundational numeracy with adult facilitators.
+- [Educator pack](pilots/numeracy/FACILITATOR_GUIDE.md) — [print sheets](pilots/numeracy/print/README.md), [readiness review](pilots/numeracy/REVIEW.md), [discovery sprint](pilots/numeracy/DISCOVERY.md).
 - [Offline bilingual prototype](docs/index.html) — open the saved HTML file in a browser.
 - [Contributing](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
 
@@ -20,7 +21,7 @@ Our test is simple: **what can a person do independently after the support is re
 
 **Pre-pilot.** First practice prototype, not a validated curriculum. No measured learning gains, user counts, or partner commitments yet.
 
-Initial focus: learners aged 8–12 who have not mastered foundational numeracy. Instruction follows demonstrated skills, not age alone. First activity: two-digit addition with regrouping, in English and Vietnamese. The separate assessment is paper-based to avoid hints and memorization.
+Initial focus: learners aged 8–12 who have not mastered foundational numeracy. Instruction follows demonstrated skills, not age alone. First activity: two-digit addition with regrouping (sum below 100), three distinct bilingual practice sessions with paper equivalents. The separate assessment is paper-based to avoid hints and memorization.
 
 ## Run locally
 

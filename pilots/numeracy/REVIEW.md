@@ -1,0 +1,16 @@
+# N01 v0.2 readiness checklist
+
+**Not approved for a learner pilot.** Two qualified educator reviews are the initial target; local institution retains approval authority. Do not post names or child data here.
+
+- [ ] Educators agree skill, prerequisite screen, examples, hints and paper alternatives are appropriate.
+- [ ] Practice/assessment arithmetic and rubric verified; parallel forms reviewed and frozen.
+- [ ] Competent English and Vietnamese reviewers approve wording.
+- [ ] Adult walkthrough of all sessions, wrong/correct/invalid input, hints, skip, restart, language switch.
+- [ ] Low-cost phone, keyboard, focus order, screen reader, 200% zoom, contrast and small-display checks; no accessibility conformance claim.
+- [ ] Saved HTML opens offline; verify no remote network calls; print all six sheets.
+- [ ] Automated checks passed on the proposed commit.
+- [ ] Institution approval, adult supervision, consent/assent, accommodations and withdrawal/stop procedures confirmed.
+- [ ] Secure local data retention/deletion and aggregate disclosure rules approved; no learner data in AI or GitHub.
+- [ ] Local pilot plan frozen before enrollment, including form allocation, comparator if any, denominators and completion rule.
+
+Record only non-identifying aggregate review status, version and limitations in PROGRESS.md. Stop before recruitment if material issues remain.

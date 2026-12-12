@@ -9,3 +9,8 @@
 - Immediate next owner action: adult interviews, educator review and permission for a supervised pilot. See roadmap.
 
 For each update record date, actual evidence, open issues, and the next observable action. Avoid claiming planned milestones as complete.
+
+## 2026-12-12 — N01 v0.2 educator readiness
+- Three distinct sessions (24 practice items), six bilingual printable sheets, educator guide, prerequisite screen, discovery sprint, approval checklist and local preregistration template.
+- Preserve feedback across language changes; session selector/reset; network-blocking CSP; tests for print parity and session flow.
+- Generation preflight verified all 48 practice/assessment pairs unique, regrouping, sums below 100, assessment keys correct. Node execution and real browser checks pending verification. No educators contacted; no reviews or pilot outcomes. Evidence level 0. Next: first adult interview, review and adult walkthrough.
