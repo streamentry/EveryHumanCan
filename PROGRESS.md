@@ -20,3 +20,6 @@ For each update record date, actual evidence, open issues, and the next observab
 ## 2026-12-12 — portable educator pack
 - Added standalone bilingual educator landing page, adult-only reference, six separate printable HTML worksheets, deterministic generator and regression tests. All 48 source question pairs checked for uniqueness and valid regrouping; no answer keys on learner sheets. Ready for adult review, not approved for children.
 - Distribution: download repository ZIP, extract, open `docs/educators/index.html`; no server or installation. Real print output and device/accessibility checks remain pending; CI results must be verified. No outreach or actual pilot results yet. Evidence level remains 0; next gate is issue #2.
+
+- Verification: PR #3 merged at `57fb865e9e8f9c3a5f172d357900f5c300363d97`; [PR CI run](https://github.com/streamentry/EveryHumanCan/actions/runs/48955136131) passed including Node tests. No browser/printer or educator approval claim.
+- Added sourced distribution routes, additionality tests and external quality-review reference in strategy/DISTRIBUTION.md. No external organization contacted; no affiliations assumed. Evidence level remains 0. Next observable action: conduct one adult discovery interview and ask for a walkthrough of the offline educator pack. Issue #2 remains open.

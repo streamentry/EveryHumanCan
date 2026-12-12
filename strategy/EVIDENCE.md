@@ -18,3 +18,8 @@ Reviewed 2026-12-12. This is a starting register, not a systematic review. Links
 - Can we reach underserved learners through trusted channels?
 
 For each pilot add a dated decision record, design, inclusion criteria, outcome definitions, limitations, and results including missing observations. Do not cherry-pick. Do not generate invented citations or combine unverified claims into public materials. Seek qualified educator review.
+
+## External quality and implementation references (2026-12-12)
+- [UNICEF EdTech for Good Framework 2.0](https://www.unicef.org/digitaleducation/edtech-for-good): public review framework for safe, equitable, contextually appropriate educational technology and evidence-backed claims. Use for independent evaluation before scaling; not proof of this project's quality.
+- [UNICEF Viet Nam inclusive education](https://www.unicef.org/vietnam/inclusive-education): describes local inclusion, teacher capacity and digital-access priorities. Does not establish N01-specific demand.
+- [Learning Equality Kolibri](https://learningequality.org/kolibri/about-kolibri/): supports custom content for offline learning; investigate only if educators identify an additional gap. No integration tested.

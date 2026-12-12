@@ -32,3 +32,6 @@ Do not build accounts, a marketplace, autonomous tutor, mobile apps, model infra
 
 ## Sustainability
 Time-box founder work to a sustainable weekly allocation; default proposed cap 4 hours/week outside existing commitments. Keep hosting and infrastructure near zero until usage warrants spend. Seek institutional support, grants or donations only after clear evidence; funding must not compromise free core, data rights or learning outcomes.
+
+## Distribution decision
+See [distribution routes and external quality benchmark](DISTRIBUTION.md). Validate locally; evaluate additionality against established remedial resources and offline content channels before building a new platform. No organization is presumed to be a partner.
