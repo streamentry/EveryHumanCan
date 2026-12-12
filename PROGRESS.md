@@ -36,3 +36,9 @@ For each update record date, actual evidence, open issues, and the next observab
 - Desk research confirmed exact skill overlap with Khan Academy Vietnam's Grade 2 material; official guidance also describes Kolibri offline access. TaRL public methodology and printable worksheet providers cover relevant low-tech alternatives. See [audit](strategy/ADDITIONALITY.md) for source URLs, limits and licensing boundary.
 - Revised discovery to require comparison with the best existing alternative and added a bilingual public adult-review invitation to README. No external outreach sent; no qualified educator review, partnership, or learner outcome established.
 - Decision: hold curriculum expansion. Test whether the small standalone package offers a meaningful local advantage; contribute to established resources or stop the duplicate wedge if it does not. Evidence level remains 0. Latest previously verified main CI: https://github.com/streamentry/EveryHumanCan/actions/runs/48955838305. New PR checks pending.
+
+- Verification: [PR #5](https://github.com/streamentry/EveryHumanCan/pull/5) merged at `a314196c96407f17efbc6a8f8051b9a98939b030`; [PR CI](https://github.com/streamentry/EveryHumanCan/actions/runs/48959640872) and [main CI](https://github.com/streamentry/EveryHumanCan/actions/runs/48959699887) succeeded.
+
+## 2026-12-12 — reduce printing friction
+- Target the measured two-page worksheet issue from PR #4: worksheet-specific print layout, preserve 14pt equations, ≥24pt working areas and all original bilingual items/instructions. Tighten Chromium regression to one page per sheet in A4 and Letter, visible questions and writing-area sizes. CI execution pending. Not a physical print or accessibility review.
+- Clarify adult-only ZIP vs. learner-only single practice HTML and individual assessment handout. No new curriculum, outreach, learner data or impact claims. Issue #2 remains the real-world blocker.

@@ -13,7 +13,7 @@ Our test is simple: **what can a person do independently after the support is re
 - [Evidence register](strategy/EVIDENCE.md) — sources, limitations and hypotheses.
 - [Impact measurement](strategy/IMPACT.md) — outcomes, denominators and reporting.
 - [First pilot](pilots/numeracy/PROTOCOL.md) — foundational numeracy with adult facilitators.
-- [Offline educator pack (browser/print)](docs/educators/index.html) — download the [repository ZIP](https://github.com/streamentry/EveryHumanCan/archive/refs/heads/main.zip), extract, then open `docs/educators/index.html`. Keep the entire `docs` folder together.
+- [Offline educator pack (browser/print)](docs/educators/index.html) — download the [repository ZIP](https://github.com/streamentry/EveryHumanCan/archive/refs/heads/main.zip), extract, then open `docs/educators/index.html`. Keep the entire `docs` folder together for adult use. Share only `docs/index.html` for offline learner practice after approval; keep the educator guide, keys and independent assessment forms with adults. The ZIP is a review package, not a learner handout.
 - [Educator source guide](pilots/numeracy/FACILITATOR_GUIDE.md) — [print sheets](pilots/numeracy/print/README.md), [readiness review](pilots/numeracy/REVIEW.md), [discovery sprint](pilots/numeracy/DISCOVERY.md).
 - [Offline bilingual prototype](docs/index.html) — open the saved HTML file in a browser.
 - [Contributing](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
@@ -42,7 +42,7 @@ node --test
 
 Printable HTML is generated from the worksheet Markdown: `node scripts/build-educator-pack.mjs` (regenerate) or `node scripts/build-educator-pack.mjs --check` (verify). Public hosting is not yet configured; opening locally is supported.
 
-With Chrome/Chromium installed, run `node scripts/check-browser.mjs` for an offline real-browser smoke check. CI executes the same check. This tests narrow viewports, keyboard submission/focus and print generation, not a full accessibility audit or physical printer test.
+With Chrome/Chromium installed, run `node scripts/check-browser.mjs` for an offline real-browser smoke check. CI executes the same check. This tests narrow viewports, keyboard submission/focus and single-page A4/Letter print generation for each worksheet, not a full accessibility audit or physical printer test.
 
 See [technical architecture](strategy/ARCHITECTURE.md) for hosting, accessibility and extension guidance.
 

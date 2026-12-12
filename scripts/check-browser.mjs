@@ -121,12 +121,17 @@ try{
   eq(await evaluate('document.querySelectorAll("[data-key]").length'),0,'worksheet key exposure');
   await call('Emulation.setEmulatedMedia',{media:'print'});
   eq(await evaluate('getComputedStyle(document.querySelector(".screen-only")).display'),'none','screen-only navigation hidden when printing');
+  const worksheet=await evaluate('({items:[...document.querySelectorAll(".equation")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility==="visible").length,work:[...document.querySelectorAll(".work")].map(e=>e.getBoundingClientRect().height),font:parseFloat(getComputedStyle(document.querySelector(".problems li")).fontSize)})');
+  eq(worksheet.items,8,'all print problems visible');
+  eq(worksheet.work.length,10,'eight working spaces plus two explanation lines');
+  assert.ok(worksheet.work.every(h=>h>=31),'minimum 24pt writing space');
+  assert.ok(worksheet.font>=18,'minimum 14pt question size');
   for(const [paper,[paperWidth,paperHeight]] of Object.entries(pagesizes)){
    const printed=await call('Page.printToPDF',{paperWidth,paperHeight,printBackground:false,displayHeaderFooter:false,preferCSSPageSize:false});
    const pdf=Buffer.from(printed.data,'base64');
    assert.ok(pdf.subarray(0,5).toString()==='%PDF-' && pdf.length>1000,'valid print output');
    const count=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
-   assert.ok(count>=1&&count<=2,name+' '+paper+' unexpected page count '+count);
+   eq(count,1,name+' '+paper+' must fit one sheet');
    console.log('PASS print '+name+' '+paper+': '+count+' page(s)');
   }
   await call('Emulation.setEmulatedMedia',{media:''});
