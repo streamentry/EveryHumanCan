@@ -18,6 +18,12 @@ Our test is simple: **what can a person do independently after the support is re
 - [Offline bilingual prototype](docs/index.html) — open the saved HTML file in a browser.
 - [Contributing](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
 
+## Adult educator review invited
+
+We are seeking feedback from qualified adult educators on whether this small offline pack fills an actual gap compared with existing free resources. The [additionality audit](strategy/ADDITIONALITY.md) shows substantial overlap with established alternatives. Please review the [educator pack](docs/educators/index.html) using the ZIP instructions above and discuss non-identifying feedback in [issue #2](https://github.com/streamentry/EveryHumanCan/issues/2). Do not include child data, private school information or contact details. No learner recruitment or effectiveness claims.
+
+**Mời giáo viên và người có chuyên môn giáo dục góp ý:** Chúng tôi muốn biết bộ tài liệu ngoại tuyến nhỏ này có giải quyết khó khăn thực tế mà học liệu miễn phí hiện có chưa đáp ứng hay không. Xin xem bản dự thảo và góp ý tại issue #2; không cung cấp thông tin cá nhân của trẻ hoặc hồ sơ nhà trường. Chưa có phê duyệt để thử nghiệm với trẻ.
+
 ## Status
 
 **Pre-pilot.** First practice prototype, not a validated curriculum. No measured learning gains, user counts, or partner commitments yet.

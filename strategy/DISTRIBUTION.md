@@ -37,3 +37,6 @@ Give an adult reviewer the [repository ZIP](https://github.com/streamentry/Every
 ## Decision gate
 
 If two educators can demonstrate the existing alternatives are adequate, stop or contribute elsewhere. If there is a real unmet gap and a supervised delivery path, proceed to the approved feasibility pilot. Do not equate potential distribution reach with actual reach or impact. No unsolicited external messages or partnership requests sent by this research.
+
+## Concrete alternatives verified
+See [N01 additionality audit](ADDITIONALITY.md), which documents exact overlap with Khan Academy Vietnam, published Kolibri offline guidance, TaRL methodology and available regrouping worksheets. The remaining plausible advantage is the standalone bilingual intervention/assessment package, not unique content. No evidence establishes that advantage. Prioritize existing ecosystems if they can meet the observed need.

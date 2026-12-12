@@ -11,3 +11,8 @@ VI: Tôi đang phát triển một tài liệu luyện toán miễn phí, mã ng
 
 ## Decision gate
 Targets: ten adult interviews, at least three independently identify a recurring gap, two qualified educator reviews, two willing facilitators subject to approval. All pending. If existing resources meet the need, contribute to them or stop. Next observable action: one adult interview.
+
+## Compare before proposing a solution
+Read the [additionality audit](../../strategy/ADDITIONALITY.md). Free Vietnamese exercises for this exact skill, offline alternatives and low-tech methods exist. Ask the adult to identify the best existing option first. Walk through that option and N01 in the same setting; compare preparation effort, language, device/network constraints and assessment burden. Record what would make the adult prefer the existing option. Do not recruit learners or ask for child information during discovery. A positive opinion about the software is not evidence of unmet need or learning improvement.
+
+Suggested conclusion format: current alternative; actual observed barrier; alternative comparison; what N01 adds (if anything); adult review status; next test; decision (adopt existing / contribute to existing / test N01 / stop). Keep details non-identifying and obtain permission before publishing aggregate observations.

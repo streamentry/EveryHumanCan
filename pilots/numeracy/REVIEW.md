@@ -2,6 +2,7 @@
 
 **Not approved for a learner pilot.** Two qualified educator reviews are the initial target; local institution retains approval authority. Do not post names or child data here.
 
+- [ ] Educators identify a genuine unmet barrier compared with the best available alternative; review the [additionality audit](../../strategy/ADDITIONALITY.md).
 - [ ] Educators agree skill, prerequisite screen, examples, hints and paper alternatives are appropriate.
 - [ ] Practice/assessment arithmetic and rubric verified; parallel forms reviewed and frozen.
 - [ ] Competent English and Vietnamese reviewers approve wording.
