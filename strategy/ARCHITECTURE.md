@@ -1,0 +1,23 @@
+# Architecture: small, durable, portable
+
+ADR-001 (2026-12-12): use a dependency-free static HTML activity, no accounts, no server and no live AI. The smallest viable artifact must run after a file download, without CDNs or external fonts. This is a prototype, not an offline PWA or adaptive curriculum.
+
+## Layout
+- `docs/`: public-facing static prototype. Open the HTML directly or serve it with any static server. Optional GitHub Pages: Settings > Pages > Deploy from a branch > main /docs. This requires owner configuration and should be verified; no deployment is assumed.
+- `pilots/`: versioned educator protocol, independent assessments, and original materials.
+- `strategy/`: charter, evidence, roadmap, impact definitions and decision records.
+- `tests/`: dependency-free Node tests for embedded lesson data and script syntax.
+
+## Evolution
+When multiple validated modules exist, extract reviewed content into portable versioned JSON with skill IDs, prerequisites, locale, provenance, license, worked examples, common errors, hints, practice and separate assessment variants. Add a generator and schema validation only when repetition justifies it. Consider Kolibri export or other interoperable formats after facilitator feedback. Preserve printable alternatives.
+
+No learner identifiers, telemetry, network requests, remote resources, model tokens, API keys or local storage in prototype. Future local progress must be opt-in, deletable, exportable, and reviewed for shared-device risks. No third-party tracker.
+
+## Release checks
+Node tests; exercise arithmetic and distinct assessment items; educator signoff; native-speaker review; keyboard navigation, visible focus, screen reader, zoom and small screen; real low-end device and offline opening; no network calls; safety/privacy review. Accessibility target WCAG 2.2 AA; not a conformance claim. No release of unreviewed translated or generated lessons for children.
+
+## AI collaboration
+AI may assist source discovery, draft content, translation, code and tests; humans must verify claims, pedagogical quality, translations and safeguarding. No personal learner data in model prompts. Prefer deterministic checks over model judgments, and reusable materials over chat interfaces. Avoid model-specific dependencies until a controlled pilot supports them.
+
+## Security
+Static content reduces attack surface but not all risk. Avoid untrusted HTML, dependencies and remote scripts; use textContent for learner-facing dynamic text. Review any future network/storage change as a privacy and security decision.

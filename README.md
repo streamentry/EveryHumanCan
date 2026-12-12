@@ -2,16 +2,42 @@
 
 **Human potential belongs to everyone.**
 
-EveryHumanCan is an open-source initiative to help people develop durable capabilities to learn, reason, create and act independently, regardless of wealth, language or geography.
+EveryHumanCan is an open-source digital public good to help people learn, reason, create and act independently, regardless of wealth, language or geography.
 
-We start with foundational numeracy for learners aged 8–12, especially those with limited access to individual support. Age is a starting hypothesis; instruction follows demonstrated skill, not age alone.
+Our test is simple: **what can a person do independently after the support is removed?**
 
-The goal is not time spent with AI. It is what a person can do independently after support is removed.
+## Start here
+
+- [Founding charter](strategy/CHARTER.md) — mission, values and boundaries.
+- [Strategy and roadmap](strategy/ROADMAP.md) — what to build, why, and when to stop.
+- [Evidence register](strategy/EVIDENCE.md) — sources, limitations and hypotheses.
+- [Impact measurement](strategy/IMPACT.md) — outcomes, denominators and reporting.
+- [First pilot](pilots/numeracy/PROTOCOL.md) — foundational numeracy with adult facilitators.
+- [Offline bilingual prototype](docs/index.html) — open the saved HTML file in a browser.
+- [Contributing](CONTRIBUTING.md) and [agent instructions](AGENTS.md).
 
 ## Status
 
-Founding project, pre-pilot. No learning effectiveness or reach claims have been established.
+**Pre-pilot.** First practice prototype, not a validated curriculum. No measured learning gains, user counts, or partner commitments yet.
 
-Our commitments: free core, offline access, accessible design, no advertising, no learner accounts or tracking, educator involvement, open materials and honest outcome reporting.
+Initial focus: learners aged 8–12 who have not mastered foundational numeracy. Instruction follows demonstrated skills, not age alone. First activity: two-digit addition with regrouping, in English and Vietnamese. The separate assessment is paper-based to avoid hints and memorization.
 
-Repository foundations and first learning pilot are being established. Contributions should favor measurable learning outcomes and reuse of existing open education ecosystems over platform complexity.
+## Run locally
+
+Download `docs/index.html` (or clone this repository) and open it in any modern browser. No dependencies, account, backend, model API, or connection needed after download.
+
+Run repository checks with Node.js 22+:
+
+```sh
+node --test
+```
+
+See [technical architecture](strategy/ARCHITECTURE.md) for hosting, accessibility and extension guidance.
+
+## Commitments
+
+Free core; open educational resources; offline-first; low-cost devices; human-reviewed content; no advertising, behavioral profiling or engagement-maximizing design; privacy and safeguarding by default. We cooperate with existing education ecosystems when they can deliver greater impact than new software.
+
+Code: [MIT](LICENSE). Original educational content and documentation: [CC BY 4.0](CONTENT-LICENSE.md). Third-party works retain their own licenses.
+
+Do not post identifiable information about children in this repository.

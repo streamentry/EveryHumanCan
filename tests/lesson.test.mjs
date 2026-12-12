@@ -1,0 +1,39 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Script } from 'node:vm';
+const html=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
+const data=JSON.parse(html.match(/<script id="lesson-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const script=html.match(/<script id="lesson-script">([\s\S]*?)<\/script>/)[1];
+test('script parses',()=>assert.doesNotThrow(()=>new Script(script)));
+test('practice has distinct regrouping exercises',()=>{
+ assert.equal(data.exercises.length,8);
+ const keys=new Set();
+ for(const {a,b} of data.exercises){
+  assert.ok(Number.isInteger(a)&&a>=10&&a<=99);
+  assert.ok(Number.isInteger(b)&&b>=10&&b<=99);
+  assert.ok(a%10+b%10>=10);
+  const key=[a,b].sort((x,y)=>x-y).join('+');
+  assert.ok(!keys.has(key));keys.add(key);
+ }
+});
+test('language keys match and contain nonempty text',()=>{
+ assert.deepEqual(Object.keys(data.strings.en).sort(),Object.keys(data.strings.vi).sort());
+ for(const locale of Object.values(data.strings)) for(const value of Object.values(locale)) assert.ok(typeof value==='string'&&value.trim());
+});
+test('no obvious external resources, persistence or network APIs',()=>{
+ assert.doesNotMatch(html,/<(?:script|img|link)[^>]+(?:src|href)=["']https?:/i);
+ assert.doesNotMatch(script,/\b(?:fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB)\b/);
+});
+test('assessment keys and distinct practice items',()=>{
+ const forms=readFileSync(new URL('../pilots/numeracy/ASSESSMENTS.md',import.meta.url),'utf8');
+ const rows=[...forms.matchAll(/^\| (\d+) \| (\d+) \+ (\d+) \| (\d+) \+ (\d+) \| (\d+) \+ (\d+) \|$/gm)];
+ assert.equal(rows.length,8);
+ const practice=new Set(data.exercises.map(({a,b})=>[a,b].sort((x,y)=>x-y).join('+')));
+ for(let col=0;col<3;col++){
+  const sums=rows.map(row=>{const a=Number(row[2+2*col]),b=Number(row[3+2*col]);assert.ok(a%10+b%10>=10);assert.ok(!practice.has([a,b].sort((x,y)=>x-y).join('+')));return a+b;});
+  const label=['A','B','C'][col];
+  const match=forms.match(new RegExp('^- '+label+': ([0-9, ]+)$','m'));
+  assert.deepEqual(match[1].split(',').map(x=>Number(x.trim())),sums);
+ }
+});
