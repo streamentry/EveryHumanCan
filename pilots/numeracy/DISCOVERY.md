@@ -33,7 +33,7 @@ Status: prepared, not sent (2026-12-12). Owner: maintainer. Do not send without 
 >
 > Tôi muốn xin ý kiến của một thầy/cô hoặc chuyên gia phụ trách học liệu: (1) khó khăn này có thực sự tồn tại trong các lớp học mà KAV hỗ trợ không? (2) học liệu hoặc phương pháp hiện có đã giải quyết tốt chưa? (3) nếu còn khoảng trống, nên đóng góp cho KAV/Kolibri hay tiếp tục thử nghiệm nhỏ này?
 >
-> Nếu thuận tiện, tôi rất mong được trao đổi khoảng 15 phút. Dự án: https://github.com/streamentry/EveryHumanCan. Bộ tài liệu dành cho người lớn xem xét: https://github.com/streamentry/EveryHumanCan/archive/refs/heads/main.zip (giải nén, mở docs/educators/index.html).
+> Nếu thuận tiện, tôi rất mong được trao đổi khoảng 15 phút. Dự án: https://github.com/streamentry/EveryHumanCan. Bộ tài liệu dành cho người lớn xem xét: https://streamentry.github.io/EveryHumanCan/educators/ (không cần tài khoản; nếu không có mạng, tải https://github.com/streamentry/EveryHumanCan/archive/refs/heads/main.zip, giải nén rồi mở docs/educators/index.html).
 >
 > Đây là bản dự thảo chưa được kiểm chứng hiệu quả học tập; tôi không đề nghị cung cấp thông tin học sinh hoặc tổ chức thử nghiệm với trẻ ở giai đoạn này. Nếu giải pháp hiện có đã đáp ứng tốt, tôi sẵn sàng dừng hướng phát triển trùng lặp và tìm cách đóng góp phù hợp hơn.
 >

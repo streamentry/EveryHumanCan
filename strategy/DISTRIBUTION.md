@@ -32,7 +32,7 @@ Official [Learning Equality description](https://learningequality.org/kolibri/ab
 
 ## Pilot handoff
 
-Give an adult reviewer the [repository ZIP](https://github.com/streamentry/EveryHumanCan/archive/refs/heads/main.zip) and ask them to open docs/educators/index.html. Use [DISCOVERY.md](../pilots/numeracy/DISCOVERY.md) to gather consented non-identifying feedback, and [REVIEW.md](../pilots/numeracy/REVIEW.md) for readiness. Do not contact minors or collect their records. Track only aggregate findings and review status in the repository.
+Give a qualified adult reviewer the [online educator portal](https://streamentry.github.io/EveryHumanCan/educators/) or, when disconnected, the [repository ZIP](https://github.com/streamentry/EveryHumanCan/archive/refs/heads/main.zip) and ask them to open docs/educators/index.html. No account to open either. Check [deployment status](https://github.com/streamentry/EveryHumanCan/actions/workflows/pages.yml) before sharing. These are public draft materials; the educator pack is not a secure learner assessment system. Use [DISCOVERY.md](../pilots/numeracy/DISCOVERY.md) to gather consented non-identifying feedback, and [REVIEW.md](../pilots/numeracy/REVIEW.md) for readiness. Do not contact minors or collect their records. Track only aggregate findings and review status in the repository.
 
 ## Decision gate
 
