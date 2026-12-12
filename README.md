@@ -44,7 +44,7 @@ Printable HTML is generated from the worksheet Markdown: `node scripts/build-edu
 
 With Chrome/Chromium installed, run `node scripts/check-browser.mjs` for an offline real-browser smoke check. CI executes the same check. This tests narrow viewports, keyboard submission/focus and single-page A4/Letter print generation for each worksheet, not a full accessibility audit or physical printer test.
 
-See [technical architecture](strategy/ARCHITECTURE.md) for hosting, accessibility and extension guidance.
+See [technical architecture](strategy/ARCHITECTURE.md), [design system](DESIGN.md), and the [bilingual educator review form](https://github.com/streamentry/EveryHumanCan/issues/new?template=educator-review.yml) (adult feedback only, no child PII).
 
 ## Commitments
 
