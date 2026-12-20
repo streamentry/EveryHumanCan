@@ -28,12 +28,6 @@ We are seeking feedback from qualified adult educators on whether this small off
 
 **Mời giáo viên và người có chuyên môn giáo dục góp ý:** Chúng tôi muốn biết bộ tài liệu ngoại tuyến nhỏ này có giải quyết khó khăn thực tế mà học liệu miễn phí hiện có chưa đáp ứng hay không. Xin xem bản dự thảo và góp ý tại issue #2; không cung cấp thông tin cá nhân của trẻ hoặc hồ sơ nhà trường. Chưa có phê duyệt để thử nghiệm với trẻ.
 
-## Status
-
-**Pre-pilot.** First practice prototype, not a validated curriculum. No measured learning gains, user counts, or partner commitments yet.
-
-Initial focus: learners aged 8–12 who have not mastered foundational numeracy. Instruction follows demonstrated skills, not age alone. First activity: two-digit addition with regrouping (sum below 100), three distinct bilingual practice sessions with paper equivalents. The separate assessment is paper-based to avoid hints and memorization.
-
 ## Run locally
 
 Download `docs/index.html` (or clone this repository) and open it in any modern browser. No dependencies, account, backend, model API, or connection needed after download.
@@ -48,7 +42,19 @@ Printable HTML is generated from the worksheet Markdown: `node scripts/build-edu
 
 With Chrome/Chromium installed, run `node scripts/check-browser.mjs` for an offline real-browser smoke check. CI executes the same check. This tests narrow viewports, keyboard submission/focus and single-page A4/Letter print generation for each worksheet, not a full accessibility audit or physical printer test.
 
+## Optional IndexNow notifications
+
+GitHub Pages can notify IndexNow-enabled search engines after the deployed HTML has passed the existing byte-for-byte verification. To enable it, create a 32-character hex key (for example, `openssl rand -hex 16`) and add it in repository **Settings → Secrets and variables → Actions** as `INDEXNOW_KEY`. Do not commit the key. During deployment, CI publishes the required key file under the project Pages path, then submits the nine verified HTML routes to the IndexNow global endpoint. Without the secret, both steps safely skip.
+
+IndexNow signals that URLs changed; it does not guarantee indexing, ranking, or traffic. The notification job runs only after deployment verification succeeds. See the [official IndexNow documentation](https://www.indexnow.org/documentation).
+
 See [technical architecture](strategy/ARCHITECTURE.md) and the [design system](DESIGN.md) for hosting, accessibility and extension guidance.
+
+## Status
+
+**Pre-pilot.** First practice prototype, not a validated curriculum. No measured learning gains, user counts, or partner commitments yet.
+
+Initial focus: learners aged 8–12 who have not mastered foundational numeracy. Instruction follows demonstrated skills, not age alone. First activity: two-digit addition with regrouping (sum below 100), three distinct bilingual practice sessions with paper equivalents. The separate assessment is paper-based to avoid hints and memorization.
 
 ## Commitments
 
