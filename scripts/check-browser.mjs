@@ -156,6 +156,19 @@ try{
   }
   eq(await get('complete','hidden'),false,'completed session '+n);
  }
+ // Returning to the page restores the select controls; the lesson must match them.
+ await select('language','vi');await select('session','2');
+ await evaluate('window.beforeReturn=true;document.getElementById("answer").value="99"');
+ await navigate('educators/guide.html');
+ await evaluate('history.back()');
+ await until(async()=>evaluate('location.pathname.endsWith("/docs/index.html") && document.readyState==="complete"').catch(()=>false),'return to practice');
+ eq(await evaluate('window.beforeReturn===undefined'),true,'page reloaded rather than resumed from memory');
+ eq(await get('language','value'),'vi','browser restored the language control');
+ eq(await get('session','value'),'2','browser restored the session control');
+ await until(async()=>evaluate('document.documentElement.lang==="vi"'),'page language matches the restored control',3000);
+ const resumed=lesson.exercises[2*lesson.sessionSize];
+ eq(await get('problem'),resumed.a+' + '+resumed.b+' = ?','problem matches the restored session');
+ eq(await get('answer','value'),'','typed answer is not restored');
  console.log('PASS offline learner flow, EN/VI, three sessions, keyboard Enter/focus, 320/360/768px layouts');
  await navigate('educators/index.html');
  await layout('educator index',320,800);

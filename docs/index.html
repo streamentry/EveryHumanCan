@@ -124,5 +124,12 @@ $("skip").addEventListener("click",advance);
 function restart(){index=0;finished=false;$("complete").hidden=true;$("practice").hidden=false;renderProblem();$("answer").focus();}
 $("restart").addEventListener("click",restart);
 $("session").addEventListener("change",e=>{const chosen=Number(e.target.value);if(Number.isInteger(chosen)&&chosen>=0&&chosen<3){session=chosen;restart();}});
+// Browsers can restore both selects (for example on Back) after this script runs, without a change event.
+function matchControls(){
+ const shownLang=$("language").value==="vi"?"vi":"en",shownSession=Math.max(0,["0","1","2"].indexOf($("session").value));
+ if(shownLang===lang&&shownSession===session)return;
+ lang=shownLang;session=shownSession;index=0;renderProblem();
+}
+window.addEventListener("pageshow",matchControls);
 $("example-panel").open=false;$("session-panel").hidden=false;$("practice").hidden=false;renderProblem();
 </script></body></html>
