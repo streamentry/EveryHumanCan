@@ -32,3 +32,7 @@ Use a simple, consistent icon vocabulary, one clear primary action, large touch 
 Apply the same visual-first principles to adult navigation: short bilingual task labels, meaningful icons and the actual chronological workflow. Keep approval, consent, independent assessment and privacy rules visible. Move secondary setup detail into native disclosures; do not hide essential safeguards or bundle adult answer keys with learner materials. Preserve print worksheets exactly when changing portal navigation.
 
 For mathematical or other quantitative explanations, prefer meaningful diagrams that encode the actual quantities (not decorative icons alone). Generate diagram and concise accessible text from the same values. Reveal scaffolds progressively, only on request, and do not reveal the final answer. Test mathematical equivalence and boundary cases, language switching, reset and narrow layouts.
+
+## Search and AI visibility
+
+Follow [the SEO and GEO rules](strategy/SEO-GEO.md) when changing published pages. Visibility never justifies a stronger claim, an early publication or a weaker check.
