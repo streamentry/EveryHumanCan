@@ -94,3 +94,9 @@ For each update record date, actual evidence, open issues, and the next observab
 - The IndexNow job merged in PR #17 passed in CI but logged "IndexNow disabled; no URLs submitted", because the `INDEXNOW_KEY` secret was never set. It would also have sent all nine routes, although eight are `noindex`.
 - Replaced it with a committed public key and a plan of real changes to indexable pages. Added `strategy/SEO-GEO.md`. No page content, learner flow or `noindex` setting changed.
 - Evidence level remains 0. The first real submission is not verified until this is merged and a page changes. Issue #2 remains the human validation gate.
+
+## 2026-12-23 — practice page matches its restored controls
+- Reproduced in Chromium: after leaving the practice page and pressing Back, the browser restored "Tiếng Việt" and "Session 3" in the two selectors, but the page ran in English on Session 1. Choosing the shown option again did nothing. A learner could practise a different session from the one an adult had chosen.
+- Once the page is ready (`pageshow`), the lesson now follows what the selectors show and falls back to English, Session 1. Problem position and typed answers are still not restored, and nothing is stored. No exercise, wording or assessment changed.
+- Added a unit test and a real-browser Back-button check; both failed before the fix. Not tested in Firefox, in Safari or on a real phone.
+- Evidence level remains 0. Issue #2 remains the human validation gate.

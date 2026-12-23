@@ -45,7 +45,7 @@ test('practice interaction flow with minimal DOM stub',()=>{
  const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);};
  get('lesson-data').textContent=JSON.stringify(data);
  const document={getElementById:get,createElement:make,documentElement:{lang:'en'},title:''};
- const stepsFor=runInNewContext(script+'\n;hintSteps',{document});
+ const stepsFor=runInNewContext(script+'\n;hintSteps',{document,window:{addEventListener(){}}});
  const value=groups=>groups.reduce((sum,g)=>sum+g.count*(g.kind==='rod'?10:1),0);
  for(const p of [...data.exercises,{a:15,b:25},{a:19,b:29}]){
   for(const l of Object.values(data.strings)){
@@ -86,6 +86,27 @@ test('practice interaction flow with minimal DOM stub',()=>{
  get('session').events.change({target:{value:'1'}});assert.equal(get('problem').textContent,'24 + 19 = ?');
  get('session').events.change({target:{value:'2'}});assert.equal(get('problem').textContent,'26 + 19 = ?');
  get('answer').value='45';get('form').events.submit({preventDefault(){}});assert.equal(get('feedback').textContent,data.strings.vi.correct);
+});
+
+// Chromium puts back earlier <select> choices after the lesson script runs, before pageshow.
+test('lesson matches the language and session its controls show once the page is ready',()=>{
+ const start=(language,session)=>{
+  const nodes=new Map();
+  const make=()=>({value:'',options:[{},{},{}],children:[],setAttribute(){},focus(){},replaceChildren(){},append(){},addEventListener(){}});
+  const get=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);};
+  get('lesson-data').textContent=JSON.stringify(data);
+  const document={getElementById:get,createElement:make,documentElement:{lang:'en'},title:''};
+  const listeners={};
+  runInNewContext(script,{document,window:{addEventListener(name,fn){listeners[name]=fn;}}});
+  assert.equal(get('problem').textContent,'27 + 15 = ?');
+  get('language').value=language;get('session').value=session;get('answer').value='4';
+  listeners.pageshow();
+  return {lang:document.documentElement.lang,problem:get('problem').textContent,answer:get('answer').value};
+ };
+ assert.deepEqual(start('en','0'),{lang:'en',problem:'27 + 15 = ?',answer:'4'});
+ assert.deepEqual(start('vi','2'),{lang:'vi',problem:'26 + 19 = ?',answer:''});
+ for(const [language,session] of [['',''],['fr','3'],['toString','-1'],['en','1.5']])
+  assert.deepEqual(start(language,session),{lang:'en',problem:'27 + 15 = ?',answer:'4'},'unknown control values use the defaults');
 });
 
 function sheetItems(path){
