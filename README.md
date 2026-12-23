@@ -42,11 +42,9 @@ Printable HTML is generated from the worksheet Markdown: `node scripts/build-edu
 
 With Chrome/Chromium installed, run `node scripts/check-browser.mjs` for an offline real-browser smoke check. CI executes the same check. This tests narrow viewports, keyboard submission/focus and single-page A4/Letter print generation for each worksheet, not a full accessibility audit or physical printer test.
 
-## Optional IndexNow notifications
+## IndexNow notifications
 
-GitHub Pages can notify IndexNow-enabled search engines after the deployed HTML has passed the existing byte-for-byte verification. To enable it, create a 32-character hex key (for example, `openssl rand -hex 16`) and add it in repository **Settings → Secrets and variables → Actions** as `INDEXNOW_KEY`. Do not commit the key. During deployment, CI publishes the required key file under the project Pages path, then submits the nine verified HTML routes to the IndexNow global endpoint. Without the secret, both steps safely skip.
-
-IndexNow signals that URLs changed; it does not guarantee indexing, ranking, or traffic. The notification job runs only after deployment verification succeeds. See the [official IndexNow documentation](https://www.indexnow.org/documentation).
+After the deployed HTML passes the byte-for-byte check, GitHub Pages CI tells IndexNow search engines which indexable pages were added or changed. It needs no secret: the public key file is in `docs/`. Pages marked `noindex`, including the educator pack and assessments, are never sent. This does not guarantee indexing, ranking or traffic. See the [SEO and GEO rules](strategy/SEO-GEO.md).
 
 See [technical architecture](strategy/ARCHITECTURE.md) and the [design system](DESIGN.md) for hosting, accessibility and extension guidance.
 
