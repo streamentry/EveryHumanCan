@@ -100,3 +100,9 @@ For each update record date, actual evidence, open issues, and the next observab
 - Once the page is ready (`pageshow`), the lesson now follows what the selectors show and falls back to English, Session 1. Problem position and typed answers are still not restored, and nothing is stored. No exercise, wording or assessment changed.
 - Added a unit test and a real-browser Back-button check; both failed before the fix. Not tested in Firefox, in Safari or on a real phone.
 - Evidence level remains 0. Issue #2 remains the human validation gate.
+
+## 2026-12-24 — indexability rule is now checked
+- Observed: the [Pages run for `c453246`](https://github.com/streamentry/EveryHumanCan/actions/runs/51290268777) planned 1 changed page and logged "IndexNow received 1 URL(s) (HTTP 202)" for the learner page. That is the first real submission. It shows receipt only, not indexing.
+- `strategy/SEO-GEO.md` keeps the educator pack, worksheets and assessments `noindex`, so an assessment is not found in search before it is used. Nothing checked this: removing the tag in the generator and regenerating passed every test. `node --test` now fails if an adult page loses `noindex`, if the learner page gains it, if IndexNow would announce anything but the learner page, or if `docs/` holds an HTML file outside the nine verified routes.
+- No page, worksheet, assessment or setting changed. Public availability still means the forms are not secure, as `pilots/numeracy/ASSESSMENTS.md` says; `noindex` only keeps them out of search results that honour it.
+- Evidence level remains 0. Issue #2 remains the human validation gate.

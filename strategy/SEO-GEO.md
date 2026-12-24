@@ -11,13 +11,15 @@ never report one unless you have observed it.
 - `docs/` is the published site, so this file lives in `strategy/`.
 - Only the learner page is indexable. The educator pack, worksheets and assessments are
   `noindex`, because an assessment found in search is no longer independent. Do not
-  change that without educator review and a decision record.
+  change that without educator review and a decision record. `node --test` fails if an
+  adult page loses `noindex`, if the learner page gains it, or if `docs/` holds an HTML
+  file that the post-deploy check does not cover.
 - Keep "Draft" and "Practice only" visible until the pilot gates pass. Never describe
   learning gains that have not been measured.
 - Pages stay self-contained: no tracking, network requests or external assets for SEO.
 - English and Vietnamese text must match in meaning.
 - **Known gap:** the learner page has no canonical URL, Open Graph tags or JSON-LD, there
-  is no sitemap, and no automated check covers these rules. Without a sitemap, IndexNow
+  is no sitemap, and no automated check covers the other rules here. Without a sitemap, IndexNow
   is not told about deleted pages. Add them when the page is approved for learners,
   since the prototype is frozen until then.
 
